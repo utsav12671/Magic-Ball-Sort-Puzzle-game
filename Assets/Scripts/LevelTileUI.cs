@@ -25,24 +25,12 @@ public class LevelTileUI : MonoBehaviour,IPointerClickHandler
             _txt.text = value.Level.no.ToString();
             _txt.gameObject.SetActive(!value.Locked);
             _fillImg.sprite = value.Locked ? _lockSprite : _UnlockSprite;
-            //_fillImg.color = _fillImg.color.WithAlpha(value.Locked ? 0 : 1);
             _completeMark.SetActive(value.Completed);
             _lockMark.SetActive(value.Locked);
             _mViewModel = value;
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
 
     public void OnPointerClick(PointerEventData eventData)

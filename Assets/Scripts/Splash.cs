@@ -2,14 +2,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using DG.Tweening;
 
 public class Splash : MonoBehaviour
 {
     public static Splash instance;
     public static bool IsLoad = false;
-
-    public RectTransform Logo;
 
     private void Awake()
     {
@@ -54,16 +51,10 @@ public class Splash : MonoBehaviour
 
             if (progress >= 1f)
             {
-
-                yield return new WaitUntil(() => IsLoad);
+                //yield return new WaitUntil(() => IsLoad);
                 yield return new WaitForSeconds(Random.Range(.5f,1.5f)); // small delay
                 Debug.Log("load scene active === >  ");
-
-                Logo.transform.DOLocalMoveY(1200,1f).SetEase(Ease.InBack).OnComplete(() =>
-                {
-
                 operation.allowSceneActivation = true;
-                });
             }
 
             yield return null;

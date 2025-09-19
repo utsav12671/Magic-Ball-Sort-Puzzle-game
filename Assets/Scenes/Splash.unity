@@ -639,6 +639,7 @@ GameObject:
   - component: {fileID: 967128838}
   - component: {fileID: 967128840}
   - component: {fileID: 967128841}
+  - component: {fileID: 967128842}
   m_Layer: 5
   m_Name: Logo
   m_TagString: Untagged
@@ -843,6 +844,24 @@ MonoBehaviour:
   optionalRotationMode: 0
   optionalScrambleMode: 0
   optionalString: 
+--- !u!114 &967128842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967128836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0848bff101191904ead4bb831f7084db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Coffee.UIExtensions.UIShadow
+  m_BlurFactor: 1
+  m_Style: 1
+  m_AdditionalShadows: []
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1007944480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1588,7 +1607,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200639b0b65f3364aa9326b71d552878, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Logo: {fileID: 967128837}
   progressBar: {fileID: 1007944482}
   progressText: {fileID: 450080714}
 --- !u!1 &1968933585
