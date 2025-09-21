@@ -14,8 +14,6 @@ namespace MainMenu
         [SerializeField] GameObject _GameModePanel;
         [SerializeField] LevelsPanel _LevelPanel;
 
-        public CanvasGroup FadeImage;
-
         public List<Panels> AllPanel;
 
         private void OnEnable()
@@ -31,27 +29,17 @@ namespace MainMenu
             i = this;
         }
 
-        IEnumerator FadeEffect(Action _action = null)
-        {
-            yield return new WaitForEndOfFrame();
-
-            DOTween.To(() => FadeImage.alpha, x => FadeImage.alpha = x, 1f, .5f).OnComplete(() =>
-            {
-                _action.Invoke();
-                DOTween.To(() => FadeImage.alpha, x => FadeImage.alpha = x, 0f, .5f);
-            });
-        }
-
-
         public void EnableSinglePanel(PanelStat _state)
         {
-            StartCoroutine(FadeEffect(() =>
+            StaticData.FadeEffect?.Invoke(() =>
             {
                 foreach (Panels item in AllPanel)
                     item.Panel.SetActive(false);
                 AllPanel.Find(x => x.State == _state).Panel.SetActive(true);
-            }));
+            });
         }
+
+
         #region Button Click
 
         #region Home Screen
@@ -79,9 +67,10 @@ namespace MainMenu
 
         public void Click_LevelButton(Action _action)
         {
-            StartCoroutine(FadeEffect(() => {
+            StaticData.FadeEffect?.Invoke(() =>
+            {
                 _action?.Invoke();
-            }));
+            });
         }
         #endregion
 

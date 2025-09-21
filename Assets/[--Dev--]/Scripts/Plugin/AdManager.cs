@@ -11,7 +11,7 @@ public class AdManager : MonoBehaviour
     public static AdManager instance;
     private AppOpenAd appOpenAd;
 
-    private string ApOpenID = "ca-app-pub-3940256099942544/9257395921";
+    //private string ApOpenID = "ca-app-pub-3940256099942544/9257395921";
     string BannerID = "ca-app-pub-3940256099942544/6300978111";
     public BannerView bannerView;
 

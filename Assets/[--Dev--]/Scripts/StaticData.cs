@@ -1,6 +1,10 @@
 using System;
-using MainMenu;
+using System.Collections;
+
+
 public class StaticData
 {
     public static Action<Action> Click_LevelButton_Action = delegate { };
+
+    public static Action<Action> FadeEffect = delegate { };
 }
