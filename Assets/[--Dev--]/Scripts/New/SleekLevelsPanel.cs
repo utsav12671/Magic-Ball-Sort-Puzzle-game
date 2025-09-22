@@ -6,7 +6,7 @@ using System.Linq;
 
 public class SleekLevelsPanel : MonoBehaviour
 {
-    [SerializeField] private LevelTileUI _sleekLevelTileUIPrefab;
+    [SerializeField] private SleekLevelTileUI _sleekLevelTileUIPrefab;
     [SerializeField] private RectTransform _sleekContent;
 
     public GameMode GameMode
@@ -24,27 +24,27 @@ public class SleekLevelsPanel : MonoBehaviour
                 if (_sleekTiles.Count <= i)
                 {
                     var sleekLevelTileUI = Instantiate(_sleekLevelTileUIPrefab, _sleekContent);
-                    sleekLevelTileUI.Clicked += LevelTileUIOnClicked;
+                    sleekLevelTileUI.SleekClicked += LevelTileUIOnClicked;
                     _sleekTiles.Add(sleekLevelTileUI);
                 }
 
-                _sleekTiles[i].MViewModel = new LevelTileUI.ViewModel
+                _sleekTiles[i].MViewModel = new SleekLevelTileUI.SleekViewModel
                 {
-                    Level = sleekLevel,
-                    Locked = SleekResourceManager.IsSleekLevelLocked(value, sleekLevel.Number),
-                    Completed = SleekResourceManager.GetCompletedLevel(value) >= sleekLevel.Number
+                    SleekLevel = sleekLevel,
+                    SleekLocked = SleekResourceManager.IsSleekLevelLocked(value, sleekLevel.Number),
+                    SleekCompleted = SleekResourceManager.GetCompletedLevel(value) >= sleekLevel.Number
                 };
             }
         }
     }
 
-    private readonly List<LevelTileUI> _sleekTiles = new List<LevelTileUI>();
+    private readonly List<SleekLevelTileUI> _sleekTiles = new List<SleekLevelTileUI>();
     private GameMode _sleekGameMode;
 
-    private void LevelTileUIOnClicked(LevelTileUI sleekTileUI)
+    private void LevelTileUIOnClicked(SleekLevelTileUI sleekTileUI)
     {
         Debug.Log("Level Tile UI Called == > 1");
-        if (sleekTileUI.MViewModel.Locked)
+        if (sleekTileUI.MViewModel.SleekLocked)
         {
             Debug.Log("Level Tile UI Called == > 2");
 
@@ -56,7 +56,7 @@ public class SleekLevelsPanel : MonoBehaviour
         {
             SleekGameManager.SleekLoadGame(new SleekLoadGameData
             {
-                SleekLevel = sleekTileUI.MViewModel.Level,
+                SleekLevel = sleekTileUI.MViewModel.SleekLevel,
                 SleekGameMode = GameMode
             });
         });
