@@ -12,7 +12,7 @@ namespace MainMenu
         public static UIManager i;
         [SerializeField] GameObject _HomePanel;
         [SerializeField] GameObject _GameModePanel;
-        [SerializeField] LevelsPanel _LevelPanel;
+        [SerializeField] SleekLevelsPanel _LevelPanel;
 
         public List<Panels> AllPanel;
 

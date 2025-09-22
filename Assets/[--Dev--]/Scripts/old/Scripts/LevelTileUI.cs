@@ -35,6 +35,7 @@ public class LevelTileUI : MonoBehaviour,IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        Debug.Log("On Pointer Click == > ");
         Clicked?.Invoke(this);
     }
 

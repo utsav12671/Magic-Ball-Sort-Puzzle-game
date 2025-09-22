@@ -10,7 +10,7 @@ public partial class SleekGameManager : MonoBehaviour
 
     public static SleekLoadGameData SleekLoadGameData { get; set; }
 
-    protected void SleekOnInit()
+    protected void OnInit()
     {
         Application.targetFrameRate = 60;
     }
