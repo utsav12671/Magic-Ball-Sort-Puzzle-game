@@ -25,7 +25,8 @@ using UnityEngine.SceneManagement;
         // ReSharper disable once FlagArgument
         public static void LoadScene(string sceneName)
         {
-                    SceneManager.LoadScene(sceneName);
+        StaticData.LoadSceneAction?.Invoke(sceneName);
+                    //SceneManager.LoadScene(sceneName);
          
         }
 

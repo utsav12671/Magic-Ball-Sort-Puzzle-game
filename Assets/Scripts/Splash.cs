@@ -5,14 +5,9 @@ using UnityEngine.UI;
 
 public class Splash : MonoBehaviour
 {
-    public static Splash instance;
     public static bool IsLoad = false;
 
-    private void Awake()
-    {
-        instance = this;
-    }
-
+ 
     [Header("UI References")]
     public Slider progressBar;   // Assign a UI Slider
     public TMPro.TextMeshProUGUI progressText;    // Assign a UI Text (optional)
@@ -22,8 +17,13 @@ public class Splash : MonoBehaviour
     public void Start()
     {
         Application.targetFrameRate = 90;
-        StartCoroutine(LoadSceneAsync("MainMenu"));
+        StaticData.FadeEffect?.Invoke(() =>
+        {
+            StartCoroutine(LoadSceneAsync("MainMenu"));
+        });
     }
+
+
 
     private IEnumerator LoadSceneAsync(string sceneName)
     {
@@ -39,7 +39,7 @@ public class Splash : MonoBehaviour
             // Smooth fill
             while (progressBar.value < targetProgress)
             {
-                float speed = Random.Range(.1f,1f);
+                float speed = Random.Range(.1f, 1f);
                 progressBar.value += Time.deltaTime * speed; // speed of fill
                 progressBar.value = Mathf.Min(progressBar.value, targetProgress);
 
@@ -52,9 +52,12 @@ public class Splash : MonoBehaviour
             if (progress >= 1f)
             {
                 //yield return new WaitUntil(() => IsLoad);
-                yield return new WaitForSeconds(Random.Range(.5f,1.5f)); // small delay
+                yield return new WaitForSeconds(Random.Range(.5f, 1.5f)); // small delay
                 Debug.Log("load scene active === >  ");
-                operation.allowSceneActivation = true;
+                StaticData.FadeEffect?.Invoke(() =>
+                {
+                    operation.allowSceneActivation = true;
+                });
             }
 
             yield return null;

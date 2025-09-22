@@ -61,8 +61,9 @@ namespace Gameplay
             var levelNo = LevelManager.Instance.Level.no;
             if (!ResourceManager.HasLevel(gameMode, levelNo + 1))
             {
-
+         
                 GameManager.LoadScene("MainMenu");
+              
 
             }
 

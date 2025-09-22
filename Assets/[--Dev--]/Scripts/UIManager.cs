@@ -57,6 +57,12 @@ namespace MainMenu
             levelsPanel.GameMode = (GameMode)i;
             EnableSinglePanel(PanelStat.LevelPanel);
         }
+
+        public void SelectionButton_back()
+        {
+            EnableSinglePanel(PanelStat.HomePanel);
+        }
+
         #endregion
 
         #region LevelScreen
@@ -67,10 +73,9 @@ namespace MainMenu
 
         public void Click_LevelButton(Action _action)
         {
-            StaticData.FadeEffect?.Invoke(() =>
-            {
+           
                 _action?.Invoke();
-            });
+            
         }
         #endregion
 

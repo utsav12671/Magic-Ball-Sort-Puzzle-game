@@ -2,6 +2,7 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class FadeEffect : MonoBehaviour
 {
@@ -12,11 +13,15 @@ public class FadeEffect : MonoBehaviour
     public void OnEnable()
     {
         StaticData.FadeEffect += Doanim;
+        StaticData.LoadSceneAction += SceneLoad;
+
     }
 
     private void OnDisable()
     {
         StaticData.FadeEffect -= Doanim;
+        StaticData.LoadSceneAction -= SceneLoad;
+
     }
 
     private void Awake()
@@ -25,6 +30,10 @@ public class FadeEffect : MonoBehaviour
         {
             i = this;
             DontDestroyOnLoad(this);
+        }
+        else
+        {
+            Destroy(this);
         }
     }
 
@@ -45,4 +54,45 @@ public class FadeEffect : MonoBehaviour
 
     }
 
+    void SceneLoad(string scenename)
+    {
+        Debug.Log("Load scene ==> " + scenename);
+        StaticData.FadeEffect?.Invoke(() =>
+        {
+        SceneManager.LoadScene(scenename);
+        });
+        //StartCoroutine(LoadSceneAsync(scenename));
+    }
+
+    private IEnumerator LoadSceneAsync(string sceneName)
+    {
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        operation.allowSceneActivation = false;
+        Debug.Log("Running Oparation " + operation.isDone);
+
+        while (!operation.isDone)
+        {
+            Debug.Log("Running Oparation " + operation.isDone);
+
+            Debug.Log("opration Is Not Done  " + sceneName);
+
+            yield return null;
+        }
+
+        Debug.Log("Running Oparation " + operation.isDone);
+
+        if (operation.isDone)
+        {
+            Debug.Log("opration Is Done  ");
+
+            StaticData.FadeEffect?.Invoke(() =>
+            {
+                operation.allowSceneActivation = true;
+            });
+        }
+
+
+    }
 }
+
+

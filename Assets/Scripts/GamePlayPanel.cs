@@ -1,6 +1,4 @@
-﻿
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using Gameplay;
 
@@ -30,18 +28,14 @@ public class GamePlayPanel : MonoBehaviour
 
     public void OnClickSkip()
     {
-   
-
-                ResourceManager.CompleteLevel(LevelManager.Instance.GameMode, LevelManager.Instance.Level.no);
-                UIManager.Instance.LoadNextLevel();
-          
+        ResourceManager.CompleteLevel(LevelManager.Instance.GameMode, LevelManager.Instance.Level.no);
+        UIManager.Instance.LoadNextLevel();
     }
 
     public void OnClickMenu()
     {
-       
-
-            GameManager.LoadScene("MainMenu");
+        
+        GameManager.LoadScene("MainMenu");
     }
 
     private void Update()
