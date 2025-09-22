@@ -38,7 +38,7 @@ public class LevelGeneratorEditor : Editor
             if (lvlCount <= 0 || extraHolderRange.x<=0)
                 return;
 
-            var levels = new List<Level>();
+            var levels = new List<LevelType>();
 
             for (var i = 0; i < lvlCount; i++)
             {
@@ -56,13 +56,13 @@ public class LevelGeneratorEditor : Editor
 //                        (float) i / lvlCount + 0.7f))));
 
                 var generateLevel = GenerateLevel(targetHolder,targetGroup,targetSwap);
-                levels.Add(new Level
+                levels.Add(new LevelType
                 {
-                    map = generateLevel.Select(items => new LevelColumn
+                    Level = generateLevel.Select(items => new LevelColumn
                     {
                         values = items.ToList()
                     }).ToList(),
-                    no = i+1
+                    Number = i+1
                 });
             }
 
@@ -73,7 +73,7 @@ public class LevelGeneratorEditor : Editor
             {
                 System.IO.File.WriteAllText(path,JsonUtility.ToJson(new LevelGroup
                 {
-                    levels = levels
+                    LevelType = levels
                 }));
             }
         }
