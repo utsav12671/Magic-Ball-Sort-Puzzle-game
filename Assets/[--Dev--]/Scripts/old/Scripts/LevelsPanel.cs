@@ -55,10 +55,10 @@ public class LevelsPanel : MonoBehaviour
         }
         StaticData.Click_LevelButton_Action?.Invoke(() =>
         {
-            GameManager.LoadGame(new LoadGameData
+            SleekGameManager.SleekLoadGame(new SleekLoadGameData
             {
-                Level = tileUI.MViewModel.Level,
-                GameMode = GameMode
+                SleekLevel = tileUI.MViewModel.Level,
+                SleekGameMode = GameMode
             });
         });
     }

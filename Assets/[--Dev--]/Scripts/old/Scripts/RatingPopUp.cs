@@ -11,7 +11,7 @@ public class RatingPopUp : MonoBehaviour
         set { PrefManager.SetInt("Rating_" + nameof(NEXT_MIN_COUNT),value); }
     }
 
-    public static bool Available => !RatingButton.Rated && NEXT_MIN_COUNT < GameManager.TOTAL_GAME_COUNT;
+    public static bool Available => !RatingButton.Rated && NEXT_MIN_COUNT < SleekGameManager.SleekTotalGameCount;
 
 
     public void OnClickRate()
@@ -22,7 +22,7 @@ public class RatingPopUp : MonoBehaviour
 
     public void OnClickLater()
     {
-        NEXT_MIN_COUNT = GameManager.TOTAL_GAME_COUNT + MIN_GAME_COUNT_AFTER_LATER;
+        NEXT_MIN_COUNT = SleekGameManager.SleekTotalGameCount + MIN_GAME_COUNT_AFTER_LATER;
         //Hide();
     }
 }

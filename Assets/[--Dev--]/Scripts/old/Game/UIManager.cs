@@ -61,16 +61,16 @@ namespace Gameplay
             var levelNo = LevelManager.Instance.Level.Number;
             if (!SleekResourceManager.HasLevel(gameMode, levelNo + 1))
             {
-         
-                GameManager.LoadScene("MainMenu");
+
+                SleekGameManager.SleekLoadScene("MainMenu");
               
 
             }
 
-            GameManager.LoadGame(new LoadGameData
+            SleekGameManager.SleekLoadGame(new SleekLoadGameData
             {
-                Level = SleekResourceManager.GetLevel(gameMode, levelNo + 1),
-                GameMode = gameMode
+                SleekLevel = SleekResourceManager.GetLevel(gameMode, levelNo + 1),
+                SleekGameMode = gameMode
             });
         }
     }

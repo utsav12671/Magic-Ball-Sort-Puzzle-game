@@ -19,10 +19,10 @@ public class GamePlayPanel : MonoBehaviour
 
     public void OnClickRestart()
     {
-        GameManager.LoadGame(new LoadGameData
+        SleekGameManager.SleekLoadGame(new SleekLoadGameData
         {
-            Level = LevelManager.Instance.Level,
-            GameMode = LevelManager.Instance.GameMode,
+            SleekLevel = LevelManager.Instance.Level,
+            SleekGameMode = LevelManager.Instance.GameMode,
         });
     }
 
@@ -34,8 +34,8 @@ public class GamePlayPanel : MonoBehaviour
 
     public void OnClickMenu()
     {
-        
-        GameManager.LoadScene("MainMenu");
+
+        SleekGameManager.SleekLoadScene("MainMenu");
     }
 
     private void Update()

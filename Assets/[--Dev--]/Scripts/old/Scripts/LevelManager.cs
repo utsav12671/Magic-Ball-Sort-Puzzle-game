@@ -30,9 +30,9 @@ public class LevelManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        var loadGameData = GameManager.LoadGameData;
-        GameMode = loadGameData.GameMode;
-        Level = loadGameData.Level;
+        var loadGameData = SleekGameManager.SleekLoadGameData;
+        GameMode = loadGameData.SleekGameMode;
+        Level = loadGameData.SleekLevel;
         LoadLevel();
         CurrentState = State.Playing;
     }
