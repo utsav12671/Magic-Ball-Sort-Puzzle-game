@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -82,7 +81,7 @@ public class Holder : MonoBehaviour,IInitializable<IEnumerable<Ball>>
 
     private void PlayClipIfCan(AudioClip clip,float volume=0.35f)
     {
-        if(!AudioManager.IsSoundEnable || clip==null)
+        if(!SleekAudioManager.IsSleekSoundEnabled || clip==null)
             return;
         AudioSource.PlayClipAtPoint(clip,Camera.main.transform.position,volume);
     }

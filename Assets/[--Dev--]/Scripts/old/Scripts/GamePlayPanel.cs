@@ -28,7 +28,7 @@ public class GamePlayPanel : MonoBehaviour
 
     public void OnClickSkip()
     {
-        ResourceManager.CompleteLevel(LevelManager.Instance.GameMode, LevelManager.Instance.Level.Number);
+        SleekResourceManager.CompleteLevel(LevelManager.Instance.GameMode, LevelManager.Instance.Level.Number);
         UIManager.Instance.LoadNextLevel();
     }
 

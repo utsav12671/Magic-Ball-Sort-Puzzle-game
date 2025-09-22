@@ -662,7 +662,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 737954750}
-  - component: {fileID: 737954749}
+  - component: {fileID: 737954751}
   m_Layer: 0
   m_Name: ResourceManager
   m_TagString: Untagged
@@ -670,22 +670,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &737954749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 737954748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30d9a1931d6fad44da4b58ce95475ee7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _modeLvlAssets:
-  - {fileID: 4900000, guid: 8730a430541e6e64ab06bfe40d12631d, type: 3}
-  - {fileID: 4900000, guid: 53216b6a77bfb5746b3adfdb1b5c6f9b, type: 3}
-  - {fileID: 4900000, guid: b5b891c1cef647c4ca75c999902f000f, type: 3}
 --- !u!4 &737954750
 Transform:
   m_ObjectHideFlags: 0
@@ -701,6 +685,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &737954751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737954748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ccf51aab8f7946519a57aafd35d1309, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SleekResourceManager
+  _sleekModeLvlAssets:
+  - {fileID: 4900000, guid: 8730a430541e6e64ab06bfe40d12631d, type: 3}
+  - {fileID: 4900000, guid: 53216b6a77bfb5746b3adfdb1b5c6f9b, type: 3}
+  - {fileID: 4900000, guid: b5b891c1cef647c4ca75c999902f000f, type: 3}
 --- !u!1 &967128836
 GameObject:
   m_ObjectHideFlags: 0

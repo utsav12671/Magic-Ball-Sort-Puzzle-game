@@ -10,17 +10,17 @@ public class SoundButton:MonoBehaviour,IPointerClickHandler
 
     private void Awake()
     {
-        AudioManagerOnSoundStateChanged(AudioManager.IsSoundEnable);
+        AudioManagerOnSoundStateChanged(SleekAudioManager.IsSleekSoundEnabled);
     }
 
     private void OnEnable()
     {
-        AudioManager.SoundStateChanged += AudioManagerOnSoundStateChanged;
+        SleekAudioManager.SleekSoundStateChanged += AudioManagerOnSoundStateChanged;
     }
 
     private void OnDisable()
     {
-        AudioManager.SoundStateChanged -= AudioManagerOnSoundStateChanged;
+        SleekAudioManager.SleekSoundStateChanged -= AudioManagerOnSoundStateChanged;
     }
 
     private void AudioManagerOnSoundStateChanged(bool b)
@@ -31,6 +31,6 @@ public class SoundButton:MonoBehaviour,IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        AudioManager.IsSoundEnable = !AudioManager.IsSoundEnable;
+        SleekAudioManager.IsSleekSoundEnabled = !SleekAudioManager.IsSleekSoundEnabled;
     }
 }

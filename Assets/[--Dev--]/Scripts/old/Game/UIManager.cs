@@ -59,7 +59,7 @@ namespace Gameplay
         {
             var gameMode = LevelManager.Instance.GameMode;
             var levelNo = LevelManager.Instance.Level.Number;
-            if (!ResourceManager.HasLevel(gameMode, levelNo + 1))
+            if (!SleekResourceManager.HasLevel(gameMode, levelNo + 1))
             {
          
                 GameManager.LoadScene("MainMenu");
@@ -69,7 +69,7 @@ namespace Gameplay
 
             GameManager.LoadGame(new LoadGameData
             {
-                Level = ResourceManager.GetLevel(gameMode, levelNo + 1),
+                Level = SleekResourceManager.GetLevel(gameMode, levelNo + 1),
                 GameMode = gameMode
             });
         }

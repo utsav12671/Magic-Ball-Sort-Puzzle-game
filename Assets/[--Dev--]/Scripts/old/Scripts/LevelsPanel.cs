@@ -17,7 +17,7 @@ public class LevelsPanel : MonoBehaviour
         {
             _gameMode = value;
 
-            var levels = ResourceManager.GetLevels(value).ToList();
+            var levels = SleekResourceManager.GetLevels(value).ToList();
 
             for (var i = 0; i < levels.Count; i++)
             {
@@ -32,8 +32,8 @@ public class LevelsPanel : MonoBehaviour
                 _tiles[i].MViewModel = new LevelTileUI.ViewModel
                 {
                     Level = level,
-                    Locked = ResourceManager.IsLevelLocked(value, level.Number),
-                    Completed = ResourceManager.GetCompletedLevel(value) >= level.Number
+                    Locked = SleekResourceManager.IsSleekLevelLocked(value, level.Number),
+                    Completed = SleekResourceManager.GetCompletedLevel(value) >= level.Number
                 };
             }
 

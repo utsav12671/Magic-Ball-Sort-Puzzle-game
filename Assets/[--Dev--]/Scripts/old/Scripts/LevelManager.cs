@@ -141,14 +141,14 @@ public class LevelManager : MonoBehaviour
 
         PlayClipIfCan(_winClip);
         CurrentState = State.Over;
-      
-        ResourceManager.CompleteLevel(GameMode,Level.Number);
+
+        SleekResourceManager.CompleteLevel(GameMode,Level.Number);
         LevelCompleted?.Invoke();
     }
 
     private void PlayClipIfCan(AudioClip clip,float volume=0.35f)
     {
-        if(!AudioManager.IsSoundEnable || clip ==null)
+        if(!SleekAudioManager.IsSleekSoundEnabled || clip ==null)
             return;
         AudioSource.PlayClipAtPoint(clip,Camera.main.transform.position,volume);
     }
