@@ -5,32 +5,32 @@
 using System.Collections;
 using UnityEngine;
 
-public class Ball : MonoBehaviour
+public class SleekBall : MonoBehaviour
 {
-    [SerializeField] private int _groupId;
-    [SerializeField] private SpriteRenderer _renderer;
+    [SerializeField] private int Sleek_groupId;
+    [SerializeField] private SpriteRenderer Sleek_renderer;
     [SerializeField] private Color[] _groupColors = new Color[0];
     [SerializeField] private Sprite[] _groupSprites = new Sprite[0];
     [SerializeField] private bool _useSprites = true;
 
     public int GroupId
     {
-        get => _groupId;
+        get => Sleek_groupId;
         set
         {
-            _groupId = value;
+            Sleek_groupId = value;
 
-            if (_groupSprites.Length <= _groupId)
+            if (_groupSprites.Length <= Sleek_groupId)
             {
                 Debug.LogWarning("No Color Found for Id");
                 return;
             }
 
             if (_useSprites)
-                _renderer.sprite = _groupSprites[value];
+                Sleek_renderer.sprite = _groupSprites[value];
             else
             {
-                _renderer.color = _groupColors[value];
+                Sleek_renderer.color = _groupColors[value];
             }
         }
     }

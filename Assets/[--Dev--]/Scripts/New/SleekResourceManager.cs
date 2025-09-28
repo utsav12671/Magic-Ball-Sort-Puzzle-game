@@ -15,8 +15,6 @@ public partial class SleekResourceManager : Singleton<SleekResourceManager>
         set => PrefManager.SetBool(nameof(SleekEnableAds), value);
     }
 
-    public static string SleekNoAdsProductId => GameSettings.Default.InAppSetting.removeAdsId;
-
     public static int SleekCoins
     {
         get => PrefManager.GetInt(nameof(SleekCoins));

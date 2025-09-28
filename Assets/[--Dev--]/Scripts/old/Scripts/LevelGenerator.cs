@@ -11,13 +11,6 @@ public partial class LevelGenerator : ScriptableObject
     [SerializeField] private Vector2Int _extraHolderRange;
     [SerializeField] private int _targetLevelCount;
 
-#if UNITY_EDITOR
-    [UnityEditor.MenuItem("MyGames/Level Generator")]
-    public static void Open()
-    {
-        GamePlayEditorManager.OpenScriptableAtDefault<LevelGenerator>();
-    }
-#endif
 }
 
 public partial class LevelGenerator

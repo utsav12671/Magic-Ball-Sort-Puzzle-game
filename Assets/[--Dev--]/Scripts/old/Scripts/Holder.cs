@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Holder : MonoBehaviour,IInitializable<IEnumerable<Ball>>
+public class Holder : MonoBehaviour,IInitializable<IEnumerable<SleekBall>>
 {
     [SerializeField] private int _maxBalls;
     [SerializeField] private float _ballRadius;
 
     [SerializeField] private AudioClip _popClip,_putClip;
 
-    private readonly List<Ball> _balls = new List<Ball>();
+    private readonly List<SleekBall> _balls = new List<SleekBall>();
     private bool _isPending;
 
     public bool IsFull => _balls.Count >= _maxBalls;
-    public Ball TopBall => _balls.LastOrDefault();
-    public IEnumerable<Ball> Balls => _balls;
+    public SleekBall TopBall => _balls.LastOrDefault();
+    public IEnumerable<SleekBall> Balls => _balls;
 
     public bool IsPending
     {
@@ -47,10 +47,10 @@ public class Holder : MonoBehaviour,IInitializable<IEnumerable<Ball>>
         }
     }
     public bool Initialized { get; private set; }
-    public Ball PendingBall { get; private set; }
+    public SleekBall PendingBall { get; private set; }
     public Vector2 PendingPoint => GetBallPosition(_maxBalls) + 0.5f*Vector2.up;
 
-    public Ball RemoveTopBall()
+    public SleekBall RemoveTopBall()
     {
         if(_balls.Count == 0)
             throw new InvalidOperationException();
@@ -62,7 +62,7 @@ public class Holder : MonoBehaviour,IInitializable<IEnumerable<Ball>>
         return ball;
     }
 
-    public void Move(Ball ball)
+    public void Move(SleekBall ball)
     {
         if (IsPending)
         {
@@ -86,7 +86,7 @@ public class Holder : MonoBehaviour,IInitializable<IEnumerable<Ball>>
         AudioSource.PlayClipAtPoint(clip,Camera.main.transform.position,volume);
     }
 
-    public void Init(IEnumerable<Ball> balls)
+    public void Init(IEnumerable<SleekBall> balls)
     {
         var list = balls.ToList();
         if(Initialized)

@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1d68eef42a04ac3bc7173a14deea4ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _groupId: 0
-  _renderer: {fileID: 7281802898506334333}
+  Sleek_groupId: 0
+  Sleek_renderer: {fileID: 7281802898506334333}
   _groupColors:
   - {r: 0.54901963, g: 0.74509805, b: 0.69803923, a: 1}
   - {r: 0.9490196, g: 0.92156863, b: 0.7490196, a: 1}
@@ -155,7 +155,7 @@ SpriteRenderer:
   m_Size: {x: 1.92, y: 1.92}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &5667863156470126277

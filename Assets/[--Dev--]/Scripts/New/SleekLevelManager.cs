@@ -12,7 +12,7 @@ public class SleekLevelManager : MonoBehaviour
     [SerializeField] private float _minXDistanceBetweenHolders;
     [SerializeField] private Camera _camera;
     [SerializeField] private Holder _holderPrefab;
-    [SerializeField] private Ball _ballPrefab;
+    [SerializeField] private SleekBall _ballPrefab;
 
     [SerializeField] private AudioClip Sleek_winClip;
 
@@ -202,7 +202,7 @@ public class SleekLevelManager : MonoBehaviour
     {
         public Holder SleekFromHolder { get; set; }
         public Holder SleekToHolder { get; set; }
-        public Ball SleekBall { get; set; }
+        public SleekBall SleekBall { get; set; }
     }
 }
 
