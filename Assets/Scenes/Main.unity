@@ -897,8 +897,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5126a56a30555447aa080c6383ac0c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _toastTxt: {fileID: 13320802}
-  _toasts:
+  Sleek_toastTxt: {fileID: 13320802}
+  Sleek_toasts:
   - Awasome!
   - Incredible!
   - Excellent!
@@ -986,8 +986,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickMenu
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2033,8 +2033,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickRestart
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickRestart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2336,8 +2336,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95a1fec0e2444cb3ad8f7fbd408c7093, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _undoBtn: {fileID: 1076221896}
-  _lvlTxt: {fileID: 4981006}
+  Sleek_undoBtn: {fileID: 1076221896}
+  Sleek_lvlTxt: {fileID: 4981006}
 --- !u!1 &934162747
 GameObject:
   m_ObjectHideFlags: 0
@@ -2588,8 +2588,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickRestart
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickRestart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3007,8 +3007,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickUndo
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickUndo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3240,7 +3240,7 @@ MonoBehaviour:
   _camera: {fileID: 519420031}
   _holderPrefab: {fileID: 7993208533526805398, guid: defb59f514a22be42bae81b2806102d0, type: 3}
   _ballPrefab: {fileID: 8746470749631605088, guid: 6807fd30fd5146f4e9af15501ec25da0, type: 3}
-  _winClip: {fileID: 8300000, guid: 644555202ac1e5843bbef73d5192f47e, type: 3}
+  Sleek_winClip: {fileID: 8300000, guid: 644555202ac1e5843bbef73d5192f47e, type: 3}
 --- !u!1 &1224837309
 GameObject:
   m_ObjectHideFlags: 0
@@ -3599,7 +3599,6 @@ GameObject:
   - component: {fileID: 1560970425}
   - component: {fileID: 1560970427}
   - component: {fileID: 1560970426}
-  - component: {fileID: 1560970428}
   m_Layer: 5
   m_Name: TutorialPanel
   m_TagString: Untagged
@@ -3665,20 +3664,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1560970424}
   m_CullTransparentMesh: 0
---- !u!114 &1560970428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1560970424}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c552356218a11b4ca9037931b0ea376, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim: {fileID: 0}
-  dependObjects: []
 --- !u!1 &1564255104
 GameObject:
   m_ObjectHideFlags: 0
@@ -3717,8 +3702,6 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3740,7 +3723,6 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -4140,8 +4122,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickSkip
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickSkip
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4470,8 +4452,6 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4493,7 +4473,6 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -4667,8 +4646,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 369287655}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickContinue
+        m_TargetAssemblyTypeName: Gameplay.SleekLevelCompletePanel, Assembly-CSharp
+        m_MethodName: SleekOnClickContinue
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

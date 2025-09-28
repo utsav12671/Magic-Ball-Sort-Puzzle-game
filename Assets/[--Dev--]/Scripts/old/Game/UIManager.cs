@@ -7,7 +7,7 @@ namespace Gameplay
     {
         public static UIManager Instance { get; private set; }
 
-        public LevelCompletePanel _levelCompletePanel;
+        public SleekLevelCompletePanel _levelCompletePanel;
         public GameObject TutorialPanel;
         public GameObject _winEffect;
 
@@ -31,13 +31,13 @@ namespace Gameplay
         private void OnEnable()
         {
             AdManager.instance.ShowBanner();
-            LevelManager.LevelCompleted += LevelManagerOnLevelCompleted;
+            SleekLevelManager.SleekLevelCompleted += LevelManagerOnLevelCompleted;
         }
 
 
         private void OnDisable()
         {
-            LevelManager.LevelCompleted -= LevelManagerOnLevelCompleted;
+            SleekLevelManager.SleekLevelCompleted -= LevelManagerOnLevelCompleted;
         }
 
         private void LevelManagerOnLevelCompleted()
@@ -57,8 +57,8 @@ namespace Gameplay
 
         public void LoadNextLevel()
         {
-            var gameMode = LevelManager.Instance.GameMode;
-            var levelNo = LevelManager.Instance.Level.Number;
+            var gameMode = SleekLevelManager.Instance.GameMode;
+            var levelNo = SleekLevelManager.Instance.Level.Number;
             if (!SleekResourceManager.HasLevel(gameMode, levelNo + 1))
             {
 

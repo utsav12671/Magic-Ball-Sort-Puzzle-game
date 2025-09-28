@@ -58,7 +58,7 @@ public class LevelGeneratorEditor : Editor
                 var generateLevel = GenerateLevel(targetHolder,targetGroup,targetSwap);
                 levels.Add(new LevelType
                 {
-                    Level = generateLevel.Select(items => new LevelColumn
+                    Level = generateLevel.Select(items => new SleekLevelColumn
                     {
                         values = items.ToList()
                     }).ToList(),
@@ -71,7 +71,7 @@ public class LevelGeneratorEditor : Editor
 
             if (path.Length > 0)
             {
-                System.IO.File.WriteAllText(path,JsonUtility.ToJson(new LevelGroup
+                System.IO.File.WriteAllText(path,JsonUtility.ToJson(new SleekLevelGroup
                 {
                     LevelType = levels
                 }));

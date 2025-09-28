@@ -139,7 +139,7 @@ public class AdManager : MonoBehaviour
     void BannerLoad()
     {
         // Create a 320x50 banner at top of the screen.
-        bannerView = new BannerView(BannerID, AdSize.Banner, AdPosition.Bottom);
+        bannerView = new BannerView(BannerID, AdSize.GetCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(AdSize.FullWidth), AdPosition.Bottom);
         // Send a request to load an ad into the banner view.
         AdRequest request = new AdRequest();
         bannerView.LoadAd(request);

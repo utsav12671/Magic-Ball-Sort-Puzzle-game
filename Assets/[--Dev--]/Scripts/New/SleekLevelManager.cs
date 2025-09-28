@@ -4,28 +4,28 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class LevelManager : MonoBehaviour
+public class SleekLevelManager : MonoBehaviour
 {
-    public static LevelManager Instance { get; private set; }
-    public static event Action LevelCompleted;
+    public static SleekLevelManager Instance { get; private set; }
+    public static event Action SleekLevelCompleted;
 
     [SerializeField] private float _minXDistanceBetweenHolders;
     [SerializeField] private Camera _camera;
     [SerializeField] private Holder _holderPrefab;
     [SerializeField] private Ball _ballPrefab;
 
-    [SerializeField] private AudioClip _winClip;
+    [SerializeField] private AudioClip Sleek_winClip;
 
     public GameMode GameMode { get; private set; } = GameMode.Easy;
     public LevelType Level { get; private set; }
 
-    private readonly List<Holder> _holders = new List<Holder>();
+    private readonly List<Holder> Sleek_holders = new List<Holder>();
 
-    private readonly Stack<MoveData> _undoStack = new Stack<MoveData>();
+    private readonly Stack<SleekMoveData> Sleek_undoStack = new Stack<SleekMoveData>();
 
     public State CurrentState { get; private set; } = State.None;
 
-    public bool HaveUndo => _undoStack.Count > 0;
+    public bool HaveUndo => Sleek_undoStack.Count > 0;
 
     private void Awake()
     {
@@ -33,13 +33,13 @@ public class LevelManager : MonoBehaviour
         var loadGameData = SleekGameManager.SleekLoadGameData;
         GameMode = loadGameData.SleekGameMode;
         Level = loadGameData.SleekLevel;
-        LoadLevel();
+        SleekLoadLevel();
         CurrentState = State.Playing;
     }
 
-    private void LoadLevel()
+    private void SleekLoadLevel()
     {
-        var list = PositionsForHolders(Level.Level.Count, out var width).ToList();
+        var list = SleekPositionsForHolders(Level.Level.Count, out var width).ToList();
         _camera.orthographicSize = 0.5f * width * Screen.height / Screen.width;
 
         for (var i = 0; i < Level.Level.Count; i++)
@@ -54,17 +54,17 @@ public class LevelManager : MonoBehaviour
                 return ball;
             }));
 
-            _holders.Add(holder);
+            Sleek_holders.Add(holder);
         }
     }
 
-    public void OnClickUndo()
+    public void SleekOnClickUndo()
     {
-        if(CurrentState!=State.Playing || _undoStack.Count<=0)
+        if(CurrentState!=State.Playing || Sleek_undoStack.Count<=0)
             return;
 
-        var moveData = _undoStack.Pop();
-        MoveBallFromOneToAnother(moveData.ToHolder,moveData.FromHolder);
+        var moveData = Sleek_undoStack.Pop();
+        MoveBallFromOneToAnother(moveData.SleekToHolder,moveData.SleekFromHolder);
     }
 
     private void Update()
@@ -81,24 +81,24 @@ public class LevelManager : MonoBehaviour
                 var holder = collider.GetComponent<Holder>();
 
                 if (holder != null)
-                    OnClickHolder(holder);
+                    SleekOnClickHolder(holder);
             }
         }
     }
 
-    private void OnClickHolder(Holder holder)
+    private void SleekOnClickHolder(Holder holder)
     {
-        var pendingHolder = _holders.FirstOrDefault(h => h.IsPending);
+        var pendingHolder = Sleek_holders.FirstOrDefault(h => h.IsPending);
 
         if (pendingHolder != null && pendingHolder != holder)
         {
             if (holder.TopBall == null || (pendingHolder.TopBall.GroupId == holder.TopBall.GroupId && !holder.IsFull))
             {
-                _undoStack.Push(new MoveData
+                Sleek_undoStack.Push(new SleekMoveData
                 {
-                    FromHolder = pendingHolder,
-                    ToHolder = holder,
-                    Ball = pendingHolder.TopBall
+                    SleekFromHolder = pendingHolder,
+                    SleekToHolder = holder,
+                    SleekBall = pendingHolder.TopBall
                 });
                 MoveBallFromOneToAnother(pendingHolder,holder);
 
@@ -119,41 +119,41 @@ public class LevelManager : MonoBehaviour
     private void MoveBallFromOneToAnother(Holder fromHolder,Holder toHolder)
     {
         toHolder.Move(fromHolder.RemoveTopBall());
-        CheckAndGameOver();
+        SleekCheckAndGameOver();
     }
 
-    private void CheckAndGameOver()
+    private void SleekCheckAndGameOver()
     {
-        if (_holders.All(holder =>
+        if (Sleek_holders.All(holder =>
         {
             var balls = holder.Balls.ToList();
             return balls.Count == 0 || balls.All(ball => ball.GroupId == balls.First().GroupId);
-        }) && _holders.Where(holder => holder.Balls.Any()).GroupBy(holder => holder.Balls.First().GroupId).All(holders => holders.Count()==1)) 
+        }) && Sleek_holders.Where(holder => holder.Balls.Any()).GroupBy(holder => holder.Balls.First().GroupId).All(holders => holders.Count()==1)) 
         {
-            OverTheGame();
+            SleekOverTheGame();
         }
     }
 
-    private void OverTheGame()
+    private void SleekOverTheGame()
     {
         if(CurrentState!=State.Playing)
             return;
 
-        PlayClipIfCan(_winClip);
+        SleekPlayClipIfCan(Sleek_winClip);
         CurrentState = State.Over;
 
         SleekResourceManager.CompleteLevel(GameMode,Level.Number);
-        LevelCompleted?.Invoke();
+        SleekLevelCompleted?.Invoke();
     }
 
-    private void PlayClipIfCan(AudioClip clip,float volume=0.35f)
+    private void SleekPlayClipIfCan(AudioClip clip,float volume=0.35f)
     {
         if(!SleekAudioManager.IsSleekSoundEnabled || clip ==null)
             return;
         AudioSource.PlayClipAtPoint(clip,Camera.main.transform.position,volume);
     }
 
-    public IEnumerable<Vector2> PositionsForHolders(int count, out float expectWidth)
+    public IEnumerable<Vector2> SleekPositionsForHolders(int count, out float expectWidth)
     {
         expectWidth = 4 * _minXDistanceBetweenHolders;
         if (count <= 6)
@@ -198,16 +198,16 @@ public class LevelManager : MonoBehaviour
         None,Playing,Over
     }
 
-    public struct MoveData
+    public struct SleekMoveData
     {
-        public Holder FromHolder { get; set; }
-        public Holder ToHolder { get; set; }
-        public Ball Ball { get; set; }
+        public Holder SleekFromHolder { get; set; }
+        public Holder SleekToHolder { get; set; }
+        public Ball SleekBall { get; set; }
     }
 }
 
 [Serializable]
-public struct LevelGroup:IEnumerable<LevelType>
+public struct SleekLevelGroup:IEnumerable<LevelType>
 {
     public List<LevelType> LevelType;
     public IEnumerator<LevelType> GetEnumerator()
@@ -225,11 +225,11 @@ public struct LevelGroup:IEnumerable<LevelType>
 public struct LevelType
 {
     public int Number;
-    public List<LevelColumn> Level;
+    public List<SleekLevelColumn> Level;
 }
 
 [Serializable]
-public struct LevelColumn : IEnumerable<int>
+public struct SleekLevelColumn : IEnumerable<int>
 {
     public List<int> values;
 

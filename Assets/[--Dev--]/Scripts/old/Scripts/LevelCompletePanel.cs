@@ -7,13 +7,13 @@ namespace Gameplay
 {
     public class LevelCompletePanel : MonoBehaviour
     {
-        [SerializeField] private TMPro.TextMeshProUGUI _toastTxt;
+        [SerializeField] private TMPro.TextMeshProUGUI Sleek_toastTxt;
         [SerializeField] private List<string> _toasts = new List<string>();
 
         private void OnEnable()
         {
-            _toastTxt.text = _toasts.GetRandom();
-            _toastTxt.gameObject.SetActive(true);
+            Sleek_toastTxt.text = _toasts.GetRandom();
+            Sleek_toastTxt.gameObject.SetActive(true);
             
         }
 

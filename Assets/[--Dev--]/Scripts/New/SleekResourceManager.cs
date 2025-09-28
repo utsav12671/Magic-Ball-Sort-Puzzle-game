@@ -44,7 +44,7 @@ public partial class SleekResourceManager
     {
         for (var i = 0; i < _sleekModeLvlAssets.Count; i++)
         {
-            _sleekModeAndLevels.Add((GameMode)i, JsonUtility.FromJson<LevelGroup>(_sleekModeLvlAssets[i].text).ToList());
+            _sleekModeAndLevels.Add((GameMode)i, JsonUtility.FromJson<SleekLevelGroup>(_sleekModeLvlAssets[i].text).ToList());
         }
     }
 
