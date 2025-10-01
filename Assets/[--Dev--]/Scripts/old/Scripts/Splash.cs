@@ -19,7 +19,7 @@ public class Splash : MonoBehaviour
         Application.targetFrameRate = 90;
         StaticData.FadeEffect?.Invoke(() =>
         {
-            StartCoroutine(LoadSceneAsync("MainMenu"));
+            StartCoroutine(LoadSceneAsync("Home"));
         });
     }
 

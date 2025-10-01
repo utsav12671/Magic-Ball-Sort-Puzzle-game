@@ -7,62 +7,62 @@ namespace Gameplay
     {
         public static UIManager Instance { get; private set; }
 
-        public SleekLevelCompletePanel _levelCompletePanel;
-        public GameObject TutorialPanel;
-        public GameObject _winEffect;
+        public SleekLevelCompletePanel level_Complete_Panel;
+        public GameObject Tutorial_Panel;
+        public GameObject win_Effect;
 
 
-        public static bool IsFirstTime
+        public static bool Is_FirstTime
         {
-            get => PrefManager.GetBool(nameof(IsFirstTime), true);
-            set => PrefManager.SetBool(nameof(IsFirstTime), value);
+            get => PrefManager.GetBool(nameof(Is_FirstTime), true);
+            set => PrefManager.SetBool(nameof(Is_FirstTime), value);
         }
 
         private void Awake()
         {
             Instance = this;
-                TutorialPanel.SetActive(IsFirstTime);
-            if (IsFirstTime)
+                Tutorial_Panel.SetActive(Is_FirstTime);
+            if (Is_FirstTime)
             {
-                IsFirstTime = false;
+                Is_FirstTime = false;
             }
         }
 
         private void OnEnable()
         {
             AdManager.instance.ShowBanner();
-            SleekLevelManager.SleekLevelCompleted += LevelManagerOnLevelCompleted;
+            SleekLevelManager.SleekLevelCompleted += Sleek_Level_Manager_OnLevel_Completed;
         }
 
 
         private void OnDisable()
         {
-            SleekLevelManager.SleekLevelCompleted -= LevelManagerOnLevelCompleted;
+            SleekLevelManager.SleekLevelCompleted -= Sleek_Level_Manager_OnLevel_Completed;
         }
 
-        private void LevelManagerOnLevelCompleted()
+        private void Sleek_Level_Manager_OnLevel_Completed()
         {
-            StartCoroutine(LevelCompletedEnumerator());
+            StartCoroutine(Sleek_Level_Completed_Enumerator());
         }
 
-        private IEnumerator LevelCompletedEnumerator()
+        private IEnumerator Sleek_Level_Completed_Enumerator()
         {
             yield return new WaitForSeconds(0.2f);
-            _levelCompletePanel.gameObject.SetActive(true) ;
+            level_Complete_Panel.gameObject.SetActive(true) ;
             var point = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height / 2f)).WithZ(0);
-            Instantiate(_winEffect, point, Quaternion.identity);
+            Instantiate(win_Effect, point, Quaternion.identity);
             yield return new WaitForSeconds(0.5f);
         }
 
 
-        public void LoadNextLevel()
+        public void Sleek_Load_NextLevel()
         {
             var gameMode = SleekLevelManager.Instance.GameMode;
             var levelNo = SleekLevelManager.Instance.Level.Number;
             if (!SleekResourceManager.HasLevel(gameMode, levelNo + 1))
             {
 
-                SleekGameManager.SleekLoadScene("MainMenu");
+                SleekGameManager.SleekLoadScene("Home");
               
 
             }

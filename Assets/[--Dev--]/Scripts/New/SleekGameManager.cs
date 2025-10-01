@@ -22,13 +22,12 @@ public partial class SleekGameManager
     public static void SleekLoadScene(string sceneName)
     {
         StaticData.LoadSceneAction?.Invoke(sceneName);
-        // SceneManager.LoadScene(sceneName);
     }
 
     public static void SleekLoadGame(SleekLoadGameData data)
     {
         SleekLoadGameData = data;
-        SleekLoadScene("Main");
+        SleekLoadScene("Game");
     }
 }
 

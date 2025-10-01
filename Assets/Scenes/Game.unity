@@ -1313,8 +1313,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 923333117}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnClickMenu
+        m_TargetAssemblyTypeName: SleekGamePlayPanel, Assembly-CSharp
+        m_MethodName: SleekOnClickMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2754,9 +2754,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3719977dc171f441bf2aa75a7faf430, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _levelCompletePanel: {fileID: 369287655}
-  TutorialPanel: {fileID: 1560970424}
-  _winEffect: {fileID: 4401921509108827449, guid: 45a62c75e61788145bb02c39b371cb9c, type: 3}
+  level_Complete_Panel: {fileID: 369287655}
+  Tutorial_Panel: {fileID: 1560970424}
+  win_Effect: {fileID: 4401921509108827449, guid: 45a62c75e61788145bb02c39b371cb9c, type: 3}
 --- !u!1 &1027117385
 GameObject:
   m_ObjectHideFlags: 0

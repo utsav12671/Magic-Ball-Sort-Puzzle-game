@@ -29,13 +29,13 @@ public class SleekGamePlayPanel : MonoBehaviour
     public void SleekOnClickSkip()
     {
         SleekResourceManager.CompleteLevel(SleekLevelManager.Instance.GameMode, SleekLevelManager.Instance.Level.Number);
-        UIManager.Instance.LoadNextLevel();
+        UIManager.Instance.Sleek_Load_NextLevel();
     }
 
     public void SleekOnClickMenu()
     {
 
-        SleekGameManager.SleekLoadScene("MainMenu");
+        SleekGameManager.SleekLoadScene("Home");
     }
 
     private void Update()

@@ -20,7 +20,7 @@ namespace Gameplay
 
         public void SleekOnClickContinue()
         {
-            UIManager.Instance.LoadNextLevel();
+            UIManager.Instance.Sleek_Load_NextLevel();
         }
     }
 }

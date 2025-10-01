@@ -11,7 +11,7 @@ public class SleekLevelManager : MonoBehaviour
 
     [SerializeField] private float _minXDistanceBetweenHolders;
     [SerializeField] private Camera _camera;
-    [SerializeField] private Holder _holderPrefab;
+    [SerializeField] private SleekHolder _holderPrefab;
     [SerializeField] private SleekBall _ballPrefab;
 
     [SerializeField] private AudioClip Sleek_winClip;
@@ -19,7 +19,7 @@ public class SleekLevelManager : MonoBehaviour
     public GameMode GameMode { get; private set; } = GameMode.Easy;
     public LevelType Level { get; private set; }
 
-    private readonly List<Holder> Sleek_holders = new List<Holder>();
+    private readonly List<SleekHolder> Sleek_holders = new List<SleekHolder>();
 
     private readonly Stack<SleekMoveData> Sleek_undoStack = new Stack<SleekMoveData>();
 
@@ -47,7 +47,7 @@ public class SleekLevelManager : MonoBehaviour
             var levelColumn = Level.Level[i];
             var holder = Instantiate(_holderPrefab, list[i], Quaternion.identity);
 
-            holder.Init(levelColumn.Select(g =>
+            holder.Sleek_Init(levelColumn.Select(g =>
             {
                 var ball = Instantiate(_ballPrefab);
                 ball.GroupId = g;
@@ -78,7 +78,7 @@ public class SleekLevelManager : MonoBehaviour
             var collider = Physics2D.OverlapPoint(_camera.ScreenToWorldPoint(Input.mousePosition));
             if (collider != null)
             {
-                var holder = collider.GetComponent<Holder>();
+                var holder = collider.GetComponent<SleekHolder>();
 
                 if (holder != null)
                     SleekOnClickHolder(holder);
@@ -86,39 +86,39 @@ public class SleekLevelManager : MonoBehaviour
         }
     }
 
-    private void SleekOnClickHolder(Holder holder)
+    private void SleekOnClickHolder(SleekHolder holder)
     {
-        var pendingHolder = Sleek_holders.FirstOrDefault(h => h.IsPending);
+        var pendingHolder = Sleek_holders.FirstOrDefault(h => h.Sleek_Is_Pending);
 
         if (pendingHolder != null && pendingHolder != holder)
         {
-            if (holder.TopBall == null || (pendingHolder.TopBall.GroupId == holder.TopBall.GroupId && !holder.IsFull))
+            if (holder.Sleek_TopBall == null || (pendingHolder.Sleek_TopBall.GroupId == holder.Sleek_TopBall.GroupId && !holder.IsFull))
             {
                 Sleek_undoStack.Push(new SleekMoveData
                 {
                     SleekFromHolder = pendingHolder,
                     SleekToHolder = holder,
-                    SleekBall = pendingHolder.TopBall
+                    SleekBall = pendingHolder.Sleek_TopBall
                 });
                 MoveBallFromOneToAnother(pendingHolder,holder);
 
             }
             else
             {
-                pendingHolder.IsPending = false;
-                holder.IsPending = true;
+                pendingHolder.Sleek_Is_Pending = false;
+                holder.Sleek_Is_Pending = true;
             }
         }
         else
         {
-            if (holder.Balls.Any())
-                holder.IsPending = !holder.IsPending;
+            if (holder.Sleek_Balls.Any())
+                holder.Sleek_Is_Pending = !holder.Sleek_Is_Pending;
         }
     }
 
-    private void MoveBallFromOneToAnother(Holder fromHolder,Holder toHolder)
+    private void MoveBallFromOneToAnother(SleekHolder fromHolder,SleekHolder toHolder)
     {
-        toHolder.Move(fromHolder.RemoveTopBall());
+        toHolder.Sleek_Move(fromHolder.Sleek_RemoveTopBall());
         SleekCheckAndGameOver();
     }
 
@@ -126,9 +126,9 @@ public class SleekLevelManager : MonoBehaviour
     {
         if (Sleek_holders.All(holder =>
         {
-            var balls = holder.Balls.ToList();
+            var balls = holder.Sleek_Balls.ToList();
             return balls.Count == 0 || balls.All(ball => ball.GroupId == balls.First().GroupId);
-        }) && Sleek_holders.Where(holder => holder.Balls.Any()).GroupBy(holder => holder.Balls.First().GroupId).All(holders => holders.Count()==1)) 
+        }) && Sleek_holders.Where(holder => holder.Sleek_Balls.Any()).GroupBy(holder => holder.Sleek_Balls.First().GroupId).All(holders => holders.Count()==1)) 
         {
             SleekOverTheGame();
         }
@@ -200,8 +200,8 @@ public class SleekLevelManager : MonoBehaviour
 
     public struct SleekMoveData
     {
-        public Holder SleekFromHolder { get; set; }
-        public Holder SleekToHolder { get; set; }
+        public SleekHolder SleekFromHolder { get; set; }
+        public SleekHolder SleekToHolder { get; set; }
         public SleekBall SleekBall { get; set; }
     }
 }

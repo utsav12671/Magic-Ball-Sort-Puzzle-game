@@ -9,6 +9,6 @@ public interface IInitializable
 
 public interface IInitializable<in T>
 {
-    bool Initialized { get; }
-    void Init(T item);
+    bool Sleek_Initialized { get; }
+    void Sleek_Init(T item);
 }

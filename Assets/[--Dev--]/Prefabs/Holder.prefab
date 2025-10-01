@@ -221,10 +221,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9423e7e36080cdb4f99de15414223f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxBalls: 4
-  _ballRadius: 0.45
-  _popClip: {fileID: 8300000, guid: 123609d61c81d604cac561f72f1a3bae, type: 3}
-  _putClip: {fileID: 8300000, guid: 52d2f1189602984458b7e3547f16c822, type: 3}
+  Sleek_Max_Balls: 4
+  Sleek_Ball_Radius: 0.45
+  Sleek_popClip: {fileID: 8300000, guid: 123609d61c81d604cac561f72f1a3bae, type: 3}
+  Sleek_putClip: {fileID: 8300000, guid: 52d2f1189602984458b7e3547f16c822, type: 3}
 --- !u!61 &7295740375362892666
 BoxCollider2D:
   m_ObjectHideFlags: 0
