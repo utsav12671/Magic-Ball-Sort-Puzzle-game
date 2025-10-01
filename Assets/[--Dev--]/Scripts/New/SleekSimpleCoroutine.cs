@@ -4,24 +4,24 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class SimpleCoroutine : MonoBehaviour
+public class SleekSimpleCoroutine : MonoBehaviour
 {
-    public bool IsMineGameObject { get; private set; }
+    public bool Sleek_IsMineGameObject { get; private set; }
 
-    public bool AutoDestruct { get; set; }
+    public bool Sleek_AutoDestruct { get; set; }
 
-    public void StopCoroutineManually()
+    public void Sleek_StopCoroutineManually()
     {
         StopAllCoroutines();
-        FinishAndDestroy();
+        Sleek_FinishAndDestroy();
     }
 
-    private void FinishAndDestroy(Action onFinished = null)
+    private void Sleek_FinishAndDestroy(Action onFinished = null)
     {
         onFinished?.Invoke();
-        if (!AutoDestruct)
+        if (!Sleek_AutoDestruct)
             return;
-        if (IsMineGameObject)
+        if (Sleek_IsMineGameObject)
             DestroyImmediate(gameObject);
         else
         {
@@ -30,15 +30,15 @@ public class SimpleCoroutine : MonoBehaviour
     }
 
 
-    public void CallCoroutineForEveryFrame(Func<bool> terminateFunc, Action frameFunction, Action onFinished = null)
+    public void Sleek_CallCoroutineForEveryFrame(Func<bool> terminateFunc, Action frameFunction, Action onFinished = null)
     {
-        StartCoroutine(CallCoroutineForEveryFrameEnumerator(terminateFunc, frameFunction, () =>
+        StartCoroutine(Sleek_CallCoroutineForEveryFrameEnumerator(terminateFunc, frameFunction, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }));
     }
 
-    public static IEnumerator CallCoroutineForEveryFrameEnumerator(Func<bool> terminateFunc, Action frameFunction, Action onFinished = null)
+    public static IEnumerator Sleek_CallCoroutineForEveryFrameEnumerator(Func<bool> terminateFunc, Action frameFunction, Action onFinished = null)
     {
         if (terminateFunc == null)
             throw new Exception("Terminate Action important to Call this Coroutine");
@@ -53,20 +53,20 @@ public class SimpleCoroutine : MonoBehaviour
     }
 
 
-    public void Delay(float delay, Action onFinished = null)
+    public void SleekDelay(float delay, Action onFinished = null)
     {
-        StartCoroutine(DelayEnumerator(delay, () =>
+        StartCoroutine(Sleek_DelayEnumerator(delay, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }));
     }
 
-    public void WaitUntil(Func<bool> condition, Action action)
+    public void SleekWaitUntil(Func<bool> condition, Action action)
     {
-        StartCoroutine(WaitUntilEnumerator(condition, () => { FinishAndDestroy(action); }));
+        StartCoroutine(Sleek_WaitUntilEnumerator(condition, () => { Sleek_FinishAndDestroy(action); }));
     }
 
-    public static IEnumerator WaitUntilEnumerator(Func<bool> condition, Action completed = null)
+    public static IEnumerator Sleek_WaitUntilEnumerator(Func<bool> condition, Action completed = null)
     {
         while (!condition())
         {
@@ -75,23 +75,23 @@ public class SimpleCoroutine : MonoBehaviour
         completed?.Invoke();
     }
 
-    public static IEnumerator DelayEnumerator(float delay, Action onFinished = null)
+    public static IEnumerator Sleek_DelayEnumerator(float delay, Action onFinished = null)
     {
         yield return new WaitForSeconds(delay);
         onFinished?.Invoke();
     }
 
-    public void LerpNormalized(Action<float> onCallOnFrame, Action onFinished = null,
+    public void Sleek_LerpNormalized(Action<float> onCallOnFrame, Action onFinished = null,
                                float lerpSpeed = 1f, float startNormalized = 0f,
                                float targetNormalized = 1.1f)
     {
-        StartCoroutine(LerpNormalizedEnumerator(onCallOnFrame, () =>
+        StartCoroutine(Sleek_LerpNormalizedEnumerator(onCallOnFrame, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }, lerpSpeed, startNormalized, targetNormalized));
     }
 
-    public static IEnumerator LerpNormalizedEnumerator(Action<float> onCallOnFrame, Action onFinished = null,
+    public static IEnumerator Sleek_LerpNormalizedEnumerator(Action<float> onCallOnFrame, Action onFinished = null,
                                   float lerpSpeed = 1f, float startNormalized = 0f, float targetNormalized = 1.1f)
     {
         var currentNormalized = startNormalized;
@@ -116,18 +116,18 @@ public class SimpleCoroutine : MonoBehaviour
     }
 
 
-    public void Coroutine(IEnumerator coroutine, Action completed = null)
+    public void Sleek_Coroutine(IEnumerator coroutine, Action completed = null)
     {
-        StartCoroutine(CoroutineEnumerator(coroutine, () => FinishAndDestroy(completed)));
+        StartCoroutine(Sleek_CoroutineEnumerator(coroutine, () => Sleek_FinishAndDestroy(completed)));
     }
 
-    public static IEnumerator CoroutineEnumerator(IEnumerator coroutine, Action completed = null)
+    public static IEnumerator Sleek_CoroutineEnumerator(IEnumerator coroutine, Action completed = null)
     {
         yield return coroutine;
         completed?.Invoke();
     }
 
-    public static IEnumerator MergeSequence(IEnumerable<IEnumerator> coroutines, Action completed = null, float delayBetween = 0f)
+    public static IEnumerator Sleek_MergeSequence(IEnumerable<IEnumerator> coroutines, Action completed = null, float delayBetween = 0f)
     {
         var list = coroutines.ToList();
         foreach (var enumerator in list)
@@ -139,60 +139,60 @@ public class SimpleCoroutine : MonoBehaviour
         completed?.Invoke();
     }
 
-    public void MoveTowards(Quaternion start, Quaternion end, Action<Quaternion> onFrame, Action onFinished = null,
+    public void Sleek_MoveTowards(Quaternion start, Quaternion end, Action<Quaternion> onFrame, Action onFinished = null,
         float normalizedSpeed = 1)
     {
-        MoveTowards(0, 1, (n) =>
+        Sleek_MoveTowards(0, 1, (n) =>
         {
             onFrame?.Invoke(Quaternion.Lerp(start, end, n));
         }, onFinished, normalizedSpeed);
     }
 
-    public void MoveTowards(Vector3 start, Vector3 end, Action<Vector3> onFrame, Action onFinished = null,
+    public void Sleek_MoveTowards(Vector3 start, Vector3 end, Action<Vector3> onFrame, Action onFinished = null,
         float speed = 1)
     {
-        MoveTowards(0, 1, (n) =>
+        Sleek_MoveTowards(0, 1, (n) =>
         {
             onFrame?.Invoke(Vector3.Lerp(start, end, n));
         }, onFinished, speed / (end - start).magnitude);
     }
 
-    public void MoveTowards(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
+    public void Sleek_MoveTowards(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
         float speed = 1f)
     {
-        MoveTowards(start, end, onCallOnFrame, () =>
+        Sleek_MoveTowards(start, end, onCallOnFrame, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }, (n) => speed);
     }
 
 
-    public void MoveTowards(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
+    public void Sleek_MoveTowards(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
         Func<float, float> speed = null)
     {
-        StartCoroutine(MoveTowardsEnumerator(start, end, onCallOnFrame, () =>
+        StartCoroutine(Sleek_MoveTowardsEnumerator(start, end, onCallOnFrame, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }, speed));
     }
 
-    public void MoveTowardsAngle(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
+    public void Sleek_MoveTowardsAngle(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
         float speed = 1f)
     {
-        StartCoroutine(MoveTowardsAngleEnumerator(start, end, onCallOnFrame, () =>
+        StartCoroutine(Sleek_MoveTowardsAngleEnumerator(start, end, onCallOnFrame, () =>
         {
-            FinishAndDestroy(onFinished);
+            Sleek_FinishAndDestroy(onFinished);
         }, speed));
     }
 
-    public static IEnumerator MoveTowardsEnumerator(float start = 0f, float end = 1f,
+    public static IEnumerator Sleek_MoveTowardsEnumerator(float start = 0f, float end = 1f,
         Action<float> onCallOnFrame = null, Action onFinished = null,
         float speed = 1)
     {
-        yield return MoveTowardsEnumerator(start, end, onCallOnFrame, onFinished, (n) => speed);
+        yield return Sleek_MoveTowardsEnumerator(start, end, onCallOnFrame, onFinished, (n) => speed);
     }
 
-    public static IEnumerator MoveTowardsEnumerator(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
+    public static IEnumerator Sleek_MoveTowardsEnumerator(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
                                    Func<float, float> speed = null)
     {
         speed = speed ?? (f => 1f);
@@ -223,7 +223,7 @@ public class SimpleCoroutine : MonoBehaviour
 
     }
 
-    public static IEnumerator MoveTowardsAngleEnumerator(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
+    public static IEnumerator Sleek_MoveTowardsAngleEnumerator(float start = 0f, float end = 1f, Action<float> onCallOnFrame = null, Action onFinished = null,
                                    float speed = 1f)
     {
         if (Math.Abs(start - end) < float.Epsilon)
@@ -253,22 +253,22 @@ public class SimpleCoroutine : MonoBehaviour
 
     }
 
-    public static SimpleCoroutine Create(GameObject go = null, bool autoDestruct = true)
+    public static SleekSimpleCoroutine Sleek_Create(GameObject go = null, bool autoDestruct = true)
     {
 
-        SimpleCoroutine simpleCoroutine;
+        SleekSimpleCoroutine simpleCoroutine;
 
         if (!go)
         {
             go = new GameObject("SimpleCoroutine");
-            simpleCoroutine = go.AddComponent<SimpleCoroutine>();
-            simpleCoroutine.IsMineGameObject = true;
+            simpleCoroutine = go.AddComponent<SleekSimpleCoroutine>();
+            simpleCoroutine.Sleek_IsMineGameObject = true;
         }
         else
         {
-            simpleCoroutine = go.AddComponent<SimpleCoroutine>();
+            simpleCoroutine = go.AddComponent<SleekSimpleCoroutine>();
         }
-        simpleCoroutine.AutoDestruct = autoDestruct;
+        simpleCoroutine.Sleek_AutoDestruct = autoDestruct;
 
         return simpleCoroutine;
     }

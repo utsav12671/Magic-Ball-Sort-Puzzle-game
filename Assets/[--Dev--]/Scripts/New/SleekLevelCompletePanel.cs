@@ -12,7 +12,7 @@ namespace Gameplay
 
         private void OnEnable()
         {
-            Sleek_toastTxt.text = Sleek_toasts.GetRandom();
+            Sleek_toastTxt.text = Sleek_toasts.Sleek_GetRandom();
             Sleek_toastTxt.gameObject.SetActive(true);
             
         }

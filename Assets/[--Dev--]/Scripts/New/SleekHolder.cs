@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class SleekHolder : MonoBehaviour,IInitializable<IEnumerable<SleekBall>>
+public class SleekHolder : MonoBehaviour,Sleek_IInitializable<IEnumerable<SleekBall>>
 {
     [SerializeField] private int Sleek_Max_Balls;
     [SerializeField] private float Sleek_Ball_Radius;

@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Windows;
 using Random = UnityEngine.Random;
 
-[CustomEditor(typeof(LevelGenerator))]
+[CustomEditor(typeof(SleekLevelGenerator))]
 public class LevelGeneratorEditor : Editor
 {
     private SerializedProperty _targetSwapRangeProperty;
@@ -20,10 +20,10 @@ public class LevelGeneratorEditor : Editor
 
     private void OnEnable()
     {
-        _targetSwapRangeProperty = serializedObject.FindProperty(LevelGenerator.TARGET_SWAP_RANGE);
-        _targetGroupRangeProperty = serializedObject.FindProperty(LevelGenerator.TARGET_GROUP_RANGE);
-        _extraHolderRangeProperty = serializedObject.FindProperty(LevelGenerator.EXTRA_HOLDER_RANGE);
-        _targetLevelCountProperty = serializedObject.FindProperty(LevelGenerator.TARGET_LEVEL_COUNT);
+        _targetSwapRangeProperty = serializedObject.FindProperty(SleekLevelGenerator.TARGET_SWAP_RANGE);
+        _targetGroupRangeProperty = serializedObject.FindProperty(SleekLevelGenerator.TARGET_GROUP_RANGE);
+        _extraHolderRangeProperty = serializedObject.FindProperty(SleekLevelGenerator.EXTRA_HOLDER_RANGE);
+        _targetLevelCountProperty = serializedObject.FindProperty(SleekLevelGenerator.TARGET_LEVEL_COUNT);
     }
 
 
@@ -51,7 +51,7 @@ public class LevelGeneratorEditor : Editor
                     targetGroupRange.y));
                 var targetHolder
                     = //i < lvlCount / 4f ? Mathf.Lerp(targetHolderRange.x,targetHolderRange.Lerb(0.25f),(float)i/lvlCount) : 
-                    targetGroup + extraHolderRange.RandomWithIn();
+                    targetGroup + extraHolderRange.Sleek_RandomWithIn();
 //                   Mathf.RoundToInt(extraHolderRange.Lerb(1-Mathf.Clamp01(Random.Range((float) i / lvlCount - 0.7f,
 //                        (float) i / lvlCount + 0.7f))));
 
@@ -82,7 +82,7 @@ public class LevelGeneratorEditor : Editor
     public static IEnumerable<int[]> GenerateLevel(int holderCount, int groupCount, int swapCount)
     {
         var holders = Enumerable.Range(0,holderCount).Select(i => new List<int>()).ToList();
-        var list = holders.GetRandom(groupCount).ToList();
+        var list = holders.Sleek_GetRandom(groupCount).ToList();
         for (var i = 0; i < list.Count; i++)
         {
             list[i].AddRange(Enumerable.Repeat(i, 4));
@@ -95,8 +95,8 @@ public class LevelGeneratorEditor : Editor
             if(fromLists.Count==0)
                 continue;
 
-            var fromList = fromLists.GetRandomWithReduceFactor(0.1f);
-            var toList = holders.Where(l => l.Count < 4 && l != fromList).OrderBy(l => l.Count).GetRandomWithReduceFactor(0.3f);
+            var fromList = fromLists.Sleek_GetRandomWithReduceFactor(0.1f);
+            var toList = holders.Where(l => l.Count < 4 && l != fromList).OrderBy(l => l.Count).Sleek_GetRandomWithReduceFactor(0.3f);
 
             var last = fromList.Last();
             fromList.RemoveAt(fromList.Count - 1);

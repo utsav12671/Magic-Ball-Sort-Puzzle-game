@@ -1,16 +1,13 @@
-﻿// /*
-// Created by Darsan
-// */
+﻿
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using Random = UnityEngine.Random;
 
-public static class LinqExtensions
+public static class SleekLinqExtensions
 {
-    public static void AddOrUpdate<T, TJ>(this IDictionary<T, TJ> dict, T key, TJ val)
+    public static void Sleek_AddOrUpdate<T, TJ>(this IDictionary<T, TJ> dict, T key, TJ val)
     {
         if (dict.ContainsKey(key))
         {
@@ -22,17 +19,17 @@ public static class LinqExtensions
         }
     }
 
-    public static TJ GetOrDefault<T, TJ>(this IDictionary<T, TJ> dict, T key) =>
+    public static TJ Sleek_GetOrDefault<T, TJ>(this IDictionary<T, TJ> dict, T key) =>
         dict.ContainsKey(key) ? dict[key] : default;
 
-    public static T GetRandom<T>(this IEnumerable<T> enumerable,out int index)
+    public static T Sleek_GetRandom<T>(this IEnumerable<T> enumerable,out int index)
     {
         var list = enumerable.ToList();
         index = Random.Range(0, list.Count);
         return list[index];
     }
 
-    public static T GetRandomWithReduceFactor<T>(this IEnumerable<T> enumerable,float factor)
+    public static T Sleek_GetRandomWithReduceFactor<T>(this IEnumerable<T> enumerable,float factor)
     {
         var list = enumerable.ToList();
     
@@ -59,15 +56,15 @@ public static class LinqExtensions
 
         }
 
-        return list.GetRandom();
+        return list.Sleek_GetRandom();
     }
 
     
 
-    public static T GetRandom<T>(this IEnumerable<T> enumerable) => 
-        enumerable.GetRandom(out var index);
+    public static T Sleek_GetRandom<T>(this IEnumerable<T> enumerable) => 
+        enumerable.Sleek_GetRandom(out var index);
 
-    public static IEnumerable<T> GetRandom<T>(this IEnumerable<T> enumerable, int count)
+    public static IEnumerable<T> Sleek_GetRandom<T>(this IEnumerable<T> enumerable, int count)
     {
         var list = enumerable.ToList();
 
@@ -92,7 +89,7 @@ public static class LinqExtensions
         if (list.Count == 0)
             return default;
 
-        return list.GetRandom();
+        return list.Sleek_GetRandom();
     }
 
     public static T GetAndRemove<T>(this IList<T> list, T item)

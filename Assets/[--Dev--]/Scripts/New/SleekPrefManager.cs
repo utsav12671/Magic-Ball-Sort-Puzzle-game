@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public static class PrefManager
+public static class SleekPrefManager
 {
     public static void SetInt(string key, int val) => PlayerPrefs.SetInt(key, val);
     public static int GetInt(string key, int defVal=0) => PlayerPrefs.GetInt(key, defVal);

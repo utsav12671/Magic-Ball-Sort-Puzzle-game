@@ -4,8 +4,8 @@ public partial class SleekGameManager : MonoBehaviour
 {
     public static int SleekTotalGameCount
     {
-        get => PrefManager.GetInt(nameof(SleekTotalGameCount));
-        set => PrefManager.SetInt(nameof(SleekTotalGameCount), value);
+        get => SleekPrefManager.GetInt(nameof(SleekTotalGameCount));
+        set => SleekPrefManager.SetInt(nameof(SleekTotalGameCount), value);
     }
 
     public static SleekLoadGameData SleekLoadGameData { get; set; }

@@ -1,13 +1,13 @@
 ﻿// /*
 // Created by Darsan
 // */
-public interface IInitializable
+public interface Sleek_IInitializable
 {
-    bool Initialized { get; }
+    bool Sleek_Initialized { get; }
     void Init();
 }
 
-public interface IInitializable<in T>
+public interface Sleek_IInitializable<in T>
 {
     bool Sleek_Initialized { get; }
     void Sleek_Init(T item);

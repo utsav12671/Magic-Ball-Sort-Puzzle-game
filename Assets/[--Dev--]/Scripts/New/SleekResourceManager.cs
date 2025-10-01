@@ -5,22 +5,22 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
-public partial class SleekResourceManager : Singleton<SleekResourceManager>
+public partial class SleekResourceManager : SleekSingleton<SleekResourceManager>
 {
     public static event Action<int> SleekCoinsChanged;
 
     public static bool SleekEnableAds
     {
-        get => PrefManager.GetBool(nameof(SleekEnableAds), true);
-        set => PrefManager.SetBool(nameof(SleekEnableAds), value);
+        get => SleekPrefManager.GetBool(nameof(SleekEnableAds), true);
+        set => SleekPrefManager.SetBool(nameof(SleekEnableAds), value);
     }
 
     public static int SleekCoins
     {
-        get => PrefManager.GetInt(nameof(SleekCoins));
+        get => SleekPrefManager.GetInt(nameof(SleekCoins));
         set
         {
-            PrefManager.SetInt(nameof(SleekCoins), value);
+            SleekPrefManager.SetInt(nameof(SleekCoins), value);
             SleekCoinsChanged?.Invoke(value);
         }
     }
@@ -67,7 +67,7 @@ public partial class SleekResourceManager
 
     public static int GetCompletedLevel(GameMode mode)
     {
-        return PrefManager.GetInt($"{mode}_Level_Complete");
+        return SleekPrefManager.GetInt($"{mode}_Level_Complete");
     }
 
     public static void CompleteLevel(GameMode mode, int lvl)
@@ -77,14 +77,14 @@ public partial class SleekResourceManager
             return;
         }
 
-        PrefManager.SetInt($"{mode}_Level_Complete", lvl);
+        SleekPrefManager.SetInt($"{mode}_Level_Complete", lvl);
     }
 
     public static bool HasLevel(GameMode mode, int lvl) => GetLevels(mode).Count() >= lvl;
 
     public static LevelType GetLevel(GameMode mode)
     {
-        return GetLevel(mode, PrefManager.GetInt($"{mode}_Level_Complete") + 1);
+        return GetLevel(mode, SleekPrefManager.GetInt($"{mode}_Level_Complete") + 1);
     }
 }
 

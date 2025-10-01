@@ -39,7 +39,7 @@ public class SleekBall : MonoBehaviour
     {
         var startPoint = transform.position;
 
-        yield return SimpleCoroutine.LerpNormalizedEnumerator(n => transform.position = Vector2.Lerp(startPoint, target, n),
+        yield return SleekSimpleCoroutine.Sleek_LerpNormalizedEnumerator(n => transform.position = Vector2.Lerp(startPoint, target, n),
             targetNormalized: 1.5f, lerpSpeed: 8);
         transform.position = target;
     }

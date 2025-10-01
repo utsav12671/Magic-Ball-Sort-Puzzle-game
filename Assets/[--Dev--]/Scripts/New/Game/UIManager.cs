@@ -14,8 +14,8 @@ namespace Gameplay
 
         public static bool Is_FirstTime
         {
-            get => PrefManager.GetBool(nameof(Is_FirstTime), true);
-            set => PrefManager.SetBool(nameof(Is_FirstTime), value);
+            get => SleekPrefManager.GetBool(nameof(Is_FirstTime), true);
+            set => SleekPrefManager.SetBool(nameof(Is_FirstTime), value);
         }
 
         private void Awake()
@@ -49,7 +49,7 @@ namespace Gameplay
         {
             yield return new WaitForSeconds(0.2f);
             level_Complete_Panel.gameObject.SetActive(true) ;
-            var point = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height / 2f)).WithZ(0);
+            var point = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height / 2f)).SleekWithZ(0);
             Instantiate(win_Effect, point, Quaternion.identity);
             yield return new WaitForSeconds(0.5f);
         }
