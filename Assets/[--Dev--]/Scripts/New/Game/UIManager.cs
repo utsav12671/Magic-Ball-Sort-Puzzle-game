@@ -47,7 +47,8 @@ namespace Gameplay
 
         private IEnumerator Sleek_Level_Completed_Enumerator()
         {
-            yield return new WaitForSeconds(0.2f);
+            StaticData.WinEffect?.Invoke();
+            yield return new WaitForSeconds(2f);
             level_Complete_Panel.gameObject.SetActive(true) ;
             var point = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height / 2f)).SleekWithZ(0);
             Instantiate(win_Effect, point, Quaternion.identity);

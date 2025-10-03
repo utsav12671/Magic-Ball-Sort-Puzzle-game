@@ -17,14 +17,30 @@ public class SleekHolder : MonoBehaviour,Sleek_IInitializable<IEnumerable<SleekB
     public SleekBall Sleek_TopBall => Sleek_balls.LastOrDefault();
     public IEnumerable<SleekBall> Sleek_Balls => Sleek_balls;
 
+    public ParticleSystem WinEffect;
+
+    void OnEnable()
+    {
+        StaticData.WinEffect += Playpartical;
+    }
+
+    void OnDisable()
+    {
+        StaticData.WinEffect -= Playpartical;  
+    }
+
+    void Playpartical()
+    {
+        WinEffect.Play();
+}
     public bool Sleek_Is_Pending
     {
         get => Sleek_isPending;
         set
         {
-            if(Sleek_isPending==value)
+            if (Sleek_isPending == value)
                 return;
-            if(Sleek_balls.Count==0)
+            if (Sleek_balls.Count == 0)
             {
                 Sleek_isPending = false;
                 return;
@@ -36,7 +52,7 @@ public class SleekHolder : MonoBehaviour,Sleek_IInitializable<IEnumerable<SleekB
                 Sleek_PendingBall.Move(Sleek_PendingPoint);
                 Sleek_PlayClipIfCan(Sleek_popClip);
             }
-            else if(Sleek_PendingBall != null)
+            else if (Sleek_PendingBall != null)
             {
                 Sleek_PendingBall.Move(Sleek_GetBallPosition(Sleek_balls.Count - 1));
                 Sleek_PendingBall = null;

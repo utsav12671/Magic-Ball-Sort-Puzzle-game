@@ -9,4 +9,6 @@ public class StaticData
     public static Action<Action> FadeEffect = delegate { };
 
     public static Action<string> LoadSceneAction = delegate { };
+
+    public static Action WinEffect = delegate { };
 }

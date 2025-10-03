@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c4d92120042ae423dbd30862f70d9379
+guid: 7926c3cdf956f4e4f806f40ea6f3a2e9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2174827668884051896
-    second: bottle_0
+      213: 3686962169364992275
+    second: Layer 2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bottle_0
+      name: Layer 2_0
       rect:
         serializedVersion: 2
         x: 0
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 848a97402c571d1e0800000000000000
-      internalID: -2174827668884051896
+      spriteID: 311dd450f88ba2330800000000000000
+      internalID: 3686962169364992275
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bottle_0: -2174827668884051896
+      Layer 2_0: 3686962169364992275
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
