@@ -60,17 +60,17 @@ public class SleekLevelManager : MonoBehaviour
 
     public void SleekOnClickUndo()
     {
-        if(CurrentState!=State.Playing || Sleek_undoStack.Count<=0)
+        if (CurrentState != State.Playing || Sleek_undoStack.Count <= 0)
             return;
 
         var moveData = Sleek_undoStack.Pop();
-        MoveBallFromOneToAnother(moveData.SleekToHolder,moveData.SleekFromHolder);
+        MoveBallFromOneToAnother(moveData.SleekToHolder, moveData.SleekFromHolder);
     }
 
     private void Update()
     {
 
-        if(CurrentState != State.Playing)
+        if (CurrentState != State.Playing)
             return;
 
         if (Input.GetMouseButtonDown(0))
@@ -100,7 +100,7 @@ public class SleekLevelManager : MonoBehaviour
                     SleekToHolder = holder,
                     SleekBall = pendingHolder.Sleek_TopBall
                 });
-                MoveBallFromOneToAnother(pendingHolder,holder);
+                MoveBallFromOneToAnother(pendingHolder, holder);
 
             }
             else
@@ -116,7 +116,7 @@ public class SleekLevelManager : MonoBehaviour
         }
     }
 
-    private void MoveBallFromOneToAnother(SleekHolder fromHolder,SleekHolder toHolder)
+    private void MoveBallFromOneToAnother(SleekHolder fromHolder, SleekHolder toHolder)
     {
         toHolder.Sleek_Move(fromHolder.Sleek_RemoveTopBall());
         SleekCheckAndGameOver();
@@ -128,29 +128,36 @@ public class SleekLevelManager : MonoBehaviour
         {
             var balls = holder.Sleek_Balls.ToList();
             return balls.Count == 0 || balls.All(ball => ball.GroupId == balls.First().GroupId);
-        }) && Sleek_holders.Where(holder => holder.Sleek_Balls.Any()).GroupBy(holder => holder.Sleek_Balls.First().GroupId).All(holders => holders.Count()==1)) 
+        }) && Sleek_holders.Where(holder => holder.Sleek_Balls.Any()).GroupBy(holder => holder.Sleek_Balls.First().GroupId).All(holders => holders.Count() == 1))
         {
+            foreach (SleekHolder item in Sleek_holders)
+            {
+                if (item.Sleek_balls.Count != 0)
+                {
+                    item.WinEffect.Play();
+                }
+            } 
             SleekOverTheGame();
         }
     }
 
     private void SleekOverTheGame()
     {
-        if(CurrentState!=State.Playing)
+        if (CurrentState != State.Playing)
             return;
 
         SleekPlayClipIfCan(Sleek_winClip);
         CurrentState = State.Over;
 
-        SleekResourceManager.CompleteLevel(GameMode,Level.Number);
+        SleekResourceManager.CompleteLevel(GameMode, Level.Number);
         SleekLevelCompleted?.Invoke();
     }
 
-    private void SleekPlayClipIfCan(AudioClip clip,float volume=0.35f)
+    private void SleekPlayClipIfCan(AudioClip clip, float volume = 0.35f)
     {
-        if(!SleekAudioManager.IsSleekSoundEnabled || clip ==null)
+        if (!SleekAudioManager.IsSleekSoundEnabled || clip == null)
             return;
-        AudioSource.PlayClipAtPoint(clip,Camera.main.transform.position,volume);
+        AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, volume);
     }
 
     public IEnumerable<Vector2> SleekPositionsForHolders(int count, out float expectWidth)
@@ -158,15 +165,15 @@ public class SleekLevelManager : MonoBehaviour
         expectWidth = 4 * _minXDistanceBetweenHolders;
         if (count <= 6)
         {
-            var minPoint = transform.position - ((count - 1) / 2f) * _minXDistanceBetweenHolders * Vector3.right - Vector3.up*1f;
+            var minPoint = transform.position - ((count - 1) / 2f) * _minXDistanceBetweenHolders * Vector3.right - Vector3.up * 1f;
 
             expectWidth = Mathf.Max(count * _minXDistanceBetweenHolders, expectWidth);
 
             return Enumerable.Range(0, count)
-                .Select(i => (Vector2) minPoint + i * _minXDistanceBetweenHolders * Vector2.right);
+                .Select(i => (Vector2)minPoint + i * _minXDistanceBetweenHolders * Vector2.right);
         }
 
-        var aspect = (float) Screen.width / Screen.height;
+        var aspect = (float)Screen.width / Screen.height;
 
         var maxCountInRow = Mathf.CeilToInt(count / 2f);
 
@@ -180,14 +187,14 @@ public class SleekLevelManager : MonoBehaviour
 
         var list = new List<Vector2>();
         var topRowMinPoint = transform.position + Vector3.up * height / 6f -
-                             ((maxCountInRow - 1) / 2f) * _minXDistanceBetweenHolders * Vector3.right - Vector3.up*1f;
+                             ((maxCountInRow - 1) / 2f) * _minXDistanceBetweenHolders * Vector3.right - Vector3.up * 1f;
         list.AddRange(Enumerable.Range(0, maxCountInRow)
-            .Select(i => (Vector2) topRowMinPoint + i * _minXDistanceBetweenHolders * Vector2.right));
+            .Select(i => (Vector2)topRowMinPoint + i * _minXDistanceBetweenHolders * Vector2.right));
 
         var lowRowMinPoint = transform.position - Vector3.up * height / 6f -
                              (((count - maxCountInRow) - 1) / 2f) * _minXDistanceBetweenHolders * Vector3.right - Vector3.up * 1f;
         list.AddRange(Enumerable.Range(0, count - maxCountInRow)
-            .Select(i => (Vector2) lowRowMinPoint + i * _minXDistanceBetweenHolders * Vector2.right));
+            .Select(i => (Vector2)lowRowMinPoint + i * _minXDistanceBetweenHolders * Vector2.right));
 
         return list;
     }
@@ -195,7 +202,7 @@ public class SleekLevelManager : MonoBehaviour
 
     public enum State
     {
-        None,Playing,Over
+        None, Playing, Over
     }
 
     public struct SleekMoveData
@@ -207,7 +214,7 @@ public class SleekLevelManager : MonoBehaviour
 }
 
 [Serializable]
-public struct SleekLevelGroup:IEnumerable<LevelType>
+public struct SleekLevelGroup : IEnumerable<LevelType>
 {
     public List<LevelType> LevelType;
     public IEnumerator<LevelType> GetEnumerator()

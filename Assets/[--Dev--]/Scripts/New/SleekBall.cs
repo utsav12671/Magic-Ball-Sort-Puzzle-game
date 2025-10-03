@@ -46,22 +46,20 @@ public class SleekBall : MonoBehaviour
 
     private IEnumerator MoveBallEnumerator(params Vector2[] targetPath)
     {
+
+        
         foreach (var vector2 in targetPath)
         {
             yield return MoveBallEnumerator(vector2);
         }
     }
 
-    //    public void Move(Vector2 target)
-    //    {
-    //        StopAllCoroutines();
-    //        StartCoroutine(MoveBallEnumerator(target));
-    //    }
-
     public void Move(params Vector2[] targetPath)
     {
         if (targetPath.Length == 0)
             return;
+            
+           
 
         StopAllCoroutines();
         StartCoroutine(MoveBallEnumerator(targetPath));
