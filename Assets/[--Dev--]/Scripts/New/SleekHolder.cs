@@ -20,20 +20,6 @@ public class SleekHolder : MonoBehaviour, Sleek_IInitializable<IEnumerable<Sleek
 
     public ParticleSystem WinEffect;
 
-    void OnEnable()
-    {
-        StaticData.WinEffect += Playpartical;
-    }
-
-    void OnDisable()
-    {
-        StaticData.WinEffect -= Playpartical;
-    }
-
-    void Playpartical()
-    {
-        WinEffect.Play();
-    }
     public bool Sleek_Is_Pending
     {
         get => Sleek_isPending;

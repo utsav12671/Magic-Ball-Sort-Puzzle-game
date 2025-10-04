@@ -21,6 +21,8 @@ namespace MainMenu
             StaticData.Click_LevelButton_Action += Click_LevelButton;
 
             AdManager.instance.ShowBanner();
+
+            SleekAudioManager.MusicSource.volume = 1;
             //AdManager.instance.ShopAppOpen();
         }
 

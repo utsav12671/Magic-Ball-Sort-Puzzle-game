@@ -10,5 +10,6 @@ public class StaticData
 
     public static Action<string> LoadSceneAction = delegate { };
 
-    public static Action WinEffect = delegate { };
+    public static Action<bool> IsAuidoEnableDisable = delegate { };
+
 }

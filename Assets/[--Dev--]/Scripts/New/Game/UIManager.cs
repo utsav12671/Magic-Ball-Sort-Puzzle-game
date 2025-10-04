@@ -30,6 +30,8 @@ namespace Gameplay
 
         private void OnEnable()
         {
+            SleekAudioManager.MusicSource.volume = .4f;
+
             AdManager.instance.ShowBanner();
             SleekLevelManager.SleekLevelCompleted += Sleek_Level_Manager_OnLevel_Completed;
         }
