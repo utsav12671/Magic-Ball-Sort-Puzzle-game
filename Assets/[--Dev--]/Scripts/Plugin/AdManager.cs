@@ -11,8 +11,8 @@ public class AdManager : MonoBehaviour
     public static AdManager instance;
     private AppOpenAd appOpenAd;
 
-    //private string ApOpenID = "ca-app-pub-3940256099942544/9257395921";
-    string BannerID = "ca-app-pub-3940256099942544/6300978111";
+    const string ApOpenID = "ca-app-pub-3940256099942544/9257395921";
+   const string BannerID = "ca-app-pub-3940256099942544/6300978111";
     public BannerView bannerView;
 
    [SerializeField] bool IsAppOpen;
@@ -36,103 +36,103 @@ public class AdManager : MonoBehaviour
         MobileAds.Initialize((InitializationStatus initStatus) =>
         {
             Debug.Log("Admob ===> Init");
-            //LoadAppOpenAd();
+            LoadAppOpenAd();
             BannerLoad();
         });
     }
 
-    //#region AppOpen
-    //public void LoadAppOpenAd()
-    //{
-    //    // Clean up the old ad before loading a new one.
-    //    if (appOpenAd != null)
-    //    {
-    //        appOpenAd.Destroy();
-    //        appOpenAd = null;
-    //    }
+    #region AppOpen
+    public void LoadAppOpenAd()
+    {
+       // Clean up the old ad before loading a new one.
+       if (appOpenAd != null)
+       {
+           appOpenAd.Destroy();
+           appOpenAd = null;
+       }
 
-    //    Debug.Log("Loading the app open ad.");
+       Debug.Log("Loading the app open ad.");
 
-    //    // Create our request used to load the ad.
-    //    var adRequest = new AdRequest();
+       // Create our request used to load the ad.
+       var adRequest = new AdRequest();
 
-    //    // send the request to load the ad.
-    //    AppOpenAd.Load(ApOpenID, adRequest,
-    //        (AppOpenAd ad, LoadAdError error) =>
-    //        {
-    //            // if error is not null, the load request failed.
-    //            if (error != null || ad == null)
-    //            {
-    //                Debug.LogError("app open ad failed to load an ad " +
-    //                               "with error : " + error);
-    //                Splash.IsLoad = true;
-    //                IsAppOpen = false;
-    //                return;
-    //            }
+       // send the request to load the ad.
+       AppOpenAd.Load(ApOpenID, adRequest,
+           (AppOpenAd ad, LoadAdError error) =>
+           {
+               // if error is not null, the load request failed.
+               if (error != null || ad == null)
+               {
+                   Debug.LogError("app open ad failed to load an ad " +
+                                  "with error : " + error);
+                   Splash.IsLoad = true;
+                   IsAppOpen = false;
+                   return;
+               }
 
-    //            Debug.Log("App open ad loaded with response : "
-    //                      + ad.GetResponseInfo());
-    //            Splash.IsLoad = true;
-    //            IsAppOpen = true;
-    //            appOpenAd = ad;
-    //            //appOpenAd.Show();
-    //            RegisterEventHandlers(ad);
-    //        });
-    //}
+               Debug.Log("App open ad loaded with response : "
+                         + ad.GetResponseInfo());
+               Splash.IsLoad = true;
+               IsAppOpen = true;
+               appOpenAd = ad;
+               //appOpenAd.Show();
+               RegisterEventHandlers(ad);
+           });
+    }
 
-    //public void ShopAppOpen()
-    //{
-    //    if (IsAppOpen)
-    //    {
-    //        Debug.Log("Is App Open available == > ");
-    //        appOpenAd.Show();
-    //    }
-    //    else
-    //    {
+    public void ShopAppOpen()
+    {
+       if (IsAppOpen)
+       {
+           Debug.Log("Is App Open available == > ");
+           appOpenAd.Show();
+       }
+       else
+       {
 
 
-    //    Debug.Log("Is App Open  Not === available == > ");
-    //    }
+       Debug.Log("Is App Open  Not === available == > ");
+       }
 
-    //}
+    }
 
-    //private void RegisterEventHandlers(AppOpenAd ad)
-    //{
-    //    // Raised when the ad is estimated to have earned money.
-    //    ad.OnAdPaid += (AdValue adValue) =>
-    //    {
-    //        Debug.Log(String.Format("App open ad paid {0} {1}.",
-    //            adValue.Value,
-    //            adValue.CurrencyCode));
-    //    };
-    //    // Raised when an impression is recorded for an ad.
-    //    ad.OnAdImpressionRecorded += () =>
-    //    {
-    //        Debug.Log("App open ad recorded an impression.");
-    //    };
-    //    // Raised when a click is recorded for an ad.
-    //    ad.OnAdClicked += () =>
-    //    {
-    //        Debug.Log("App open ad was clicked.");
-    //    };
-    //    // Raised when an ad opened full screen content.
-    //    ad.OnAdFullScreenContentOpened += () =>
-    //    {
-    //        Debug.Log("App open ad full screen content opened.");
-    //    };
-    //    // Raised when the ad closed full screen content.
-    //    ad.OnAdFullScreenContentClosed += () =>
-    //    {
-    //        Debug.Log("App open ad full screen content closed.");
-    //    };
-    //    // Raised when the ad failed to open full screen content.
-    //    ad.OnAdFullScreenContentFailed += (AdError error) =>
-    //    {
-    //        Debug.LogError("App open ad failed to open full screen content " +
-    //                       "with error : " + error);
-    //    };
-    //}
-    //#endregion
+    private void RegisterEventHandlers(AppOpenAd ad)
+    {
+       // Raised when the ad is estimated to have earned money.
+       ad.OnAdPaid += (AdValue adValue) =>
+       {
+           Debug.Log(String.Format("App open ad paid {0} {1}.",
+               adValue.Value,
+               adValue.CurrencyCode));
+       };
+       // Raised when an impression is recorded for an ad.
+       ad.OnAdImpressionRecorded += () =>
+       {
+           Debug.Log("App open ad recorded an impression.");
+       };
+       // Raised when a click is recorded for an ad.
+       ad.OnAdClicked += () =>
+       {
+           Debug.Log("App open ad was clicked.");
+       };
+       // Raised when an ad opened full screen content.
+       ad.OnAdFullScreenContentOpened += () =>
+       {
+           Debug.Log("App open ad full screen content opened.");
+       };
+       // Raised when the ad closed full screen content.
+       ad.OnAdFullScreenContentClosed += () =>
+       {
+           Debug.Log("App open ad full screen content closed.");
+       };
+       // Raised when the ad failed to open full screen content.
+       ad.OnAdFullScreenContentFailed += (AdError error) =>
+       {
+           Debug.LogError("App open ad failed to open full screen content " +
+                          "with error : " + error);
+       };
+    }
+    #endregion
 
     #region banner
 
@@ -153,7 +153,7 @@ public class AdManager : MonoBehaviour
             bannerView.Destroy();
             bannerView = null;
         }
-            BannerLoad();
+            // BannerLoad();
     }
 
     public void Banner_RegisterEventHandlers()
@@ -185,7 +185,7 @@ public class AdManager : MonoBehaviour
         };
         bannerView.OnAdFullScreenContentClosed += () =>
         {
-            ShowBanner();
+            // ShowBanner();
             // Raised when the ad closed full screen content.
         };
     }

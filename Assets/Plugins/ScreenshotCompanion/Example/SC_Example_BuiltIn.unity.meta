@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c4c6a44c83f5ecd4b956f5a7acb824e7
+timeCreated: 1520423547
+licenseType: Store
+DefaultImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 67779
+  packageName: Screenshot Companion
+  packageVersion: 1.5
+  assetPath: Assets/Plugins/ScreenshotCompanion/Example/SC_Example_BuiltIn.unity
+  uploadId: 747454

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a5e815a7e3783c04ba7d1bbdb619019f
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 67779
+  packageName: Screenshot Companion
+  packageVersion: 1.5
+  assetPath: Assets/Plugins/ScreenshotCompanion/README.txt
+  uploadId: 747454

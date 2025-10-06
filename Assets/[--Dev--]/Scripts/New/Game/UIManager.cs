@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using TMPro;
 
 namespace Gameplay
 {
@@ -11,6 +12,10 @@ namespace Gameplay
         public GameObject Tutorial_Panel;
         public GameObject win_Effect;
 
+        [SerializeField] private TextMeshProUGUI LevelCompalate_LevelText;
+
+        [SerializeField] private TextMeshProUGUI GameScoreRewardText;
+
 
         public static bool Is_FirstTime
         {
@@ -21,7 +26,7 @@ namespace Gameplay
         private void Awake()
         {
             Instance = this;
-                Tutorial_Panel.SetActive(Is_FirstTime);
+            Tutorial_Panel.SetActive(Is_FirstTime);
             if (Is_FirstTime)
             {
                 Is_FirstTime = false;
@@ -34,6 +39,8 @@ namespace Gameplay
 
             AdManager.instance.ShowBanner();
             SleekLevelManager.SleekLevelCompleted += Sleek_Level_Manager_OnLevel_Completed;
+
+
         }
 
 
@@ -51,7 +58,24 @@ namespace Gameplay
         {
             // StaticData.WinEffect?.Invoke();
             yield return new WaitForSeconds(1f);
-            level_Complete_Panel.gameObject.SetActive(true) ;
+
+            Firebase.Analytics.FirebaseAnalytics.LogEvent(
+Firebase.Analytics.FirebaseAnalytics.EventLevelUp,
+new Firebase.Analytics.Parameter[] {
+
+    new Firebase.Analytics.Parameter(
+      Firebase.Analytics.FirebaseAnalytics.ParameterLevel, SleekLevelManager.Instance.Level.ToString()),
+}
+);
+            //Coin
+
+            int rewardCoin = Random.Range(20, 100);
+            GameScoreRewardText.text = rewardCoin.ToString();
+            StaticData.GameCoin += rewardCoin;
+
+
+            LevelCompalate_LevelText.text = $"Level {SleekLevelManager.Instance.Level.Number}";
+            level_Complete_Panel.gameObject.SetActive(true);
             var point = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, Screen.height / 2f)).SleekWithZ(0);
             // Instantiate(win_Effect, point, Quaternion.identity);
             yield return new WaitForSeconds(0.5f);
@@ -66,7 +90,7 @@ namespace Gameplay
             {
 
                 SleekGameManager.SleekLoadScene("Home");
-              
+
 
             }
 

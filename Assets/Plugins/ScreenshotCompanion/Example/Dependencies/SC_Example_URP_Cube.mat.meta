@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a2c1115d0ce770b47b34e77bc7f2e981
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 67779
+  packageName: Screenshot Companion
+  packageVersion: 1.5
+  assetPath: Assets/Plugins/ScreenshotCompanion/Example/Dependencies/SC_Example_URP_Cube.mat
+  uploadId: 747454

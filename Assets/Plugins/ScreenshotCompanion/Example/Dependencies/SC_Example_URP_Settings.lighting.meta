@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3518bf81601eb894b9488d297703b156
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 67779
+  packageName: Screenshot Companion
+  packageVersion: 1.5
+  assetPath: Assets/Plugins/ScreenshotCompanion/Example/Dependencies/SC_Example_URP_Settings.lighting
+  uploadId: 747454

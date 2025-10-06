@@ -1891,7 +1891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 281ee343ca38b7649a2aabbb4bd83067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  IsAppOpen: 0
+  IsAppOpen: 1
 --- !u!4 &1968933587
 Transform:
   m_ObjectHideFlags: 0

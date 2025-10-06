@@ -10,7 +10,7 @@ Library: /Users/rajdobariya/Downloads/Utsav/Product/Magic Ball Sort - Puzzle gam
 --target-framework=NetFramework
 --generate-link-xml=Temp/burst.link.xml
 --temp-folder=/Users/rajdobariya/Downloads/Utsav/Product/Magic Ball Sort - Puzzle game/Magic-Ball-Sort-Puzzle-game/Temp/Burst
---key-folder=/Applications/Unity/Hub/Editor/6000.0.53f1/PlaybackEngines/AndroidPlayer
+--key-folder=/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer
 --decode-folder=/Users/rajdobariya/Downloads/Utsav/Product/Magic Ball Sort - Puzzle game/Magic-Ball-Sort-Puzzle-game/Library/Burst
 --output=/Users/rajdobariya/Downloads/Utsav/Product/Magic Ball Sort - Puzzle game/Magic-Ball-Sort-Puzzle-game/Temp/BurstOutput/tempburstlibs/arm64-v8a/lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/

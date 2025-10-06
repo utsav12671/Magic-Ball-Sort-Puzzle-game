@@ -11,7 +11,7 @@ public class SleekGamePlayPanel : MonoBehaviour
     {
         Sleek_lvlTxt.text = $"Level {SleekLevelManager.Instance.Level.Number}";
     }
-
+    
     public void SleekOnClickUndo()
     {
         SleekLevelManager.Instance.SleekOnClickUndo();

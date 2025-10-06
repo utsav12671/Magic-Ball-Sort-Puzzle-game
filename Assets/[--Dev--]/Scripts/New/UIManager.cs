@@ -15,6 +15,7 @@ namespace MainMenu
         [SerializeField] SleekLevelsPanel _LevelPanel;
 
         public List<Panels> AllPanel;
+        [SerializeField] private TMPro.TextMeshProUGUI CoinText;
 
         private void OnEnable()
         {
@@ -24,6 +25,7 @@ namespace MainMenu
 
             SleekAudioManager.MusicSource.volume = 1;
             //AdManager.instance.ShopAppOpen();
+            CoinText.text = StaticData.GameCoin.ToString();
         }
 
         private void Awake()
