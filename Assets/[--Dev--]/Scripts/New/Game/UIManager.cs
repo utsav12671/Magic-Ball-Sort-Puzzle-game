@@ -57,7 +57,7 @@ namespace Gameplay
         private IEnumerator Sleek_Level_Completed_Enumerator()
         {
             // StaticData.WinEffect?.Invoke();
-            yield return new WaitForSeconds(1f);
+            // yield return new WaitForSeconds(1f);
 
             Firebase.Analytics.FirebaseAnalytics.LogEvent(
 Firebase.Analytics.FirebaseAnalytics.EventLevelUp,

@@ -8,10 +8,10 @@
 		},
 		"paths" : 
 		{
-			"cmake" : "/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/cmake",
-			"cpack" : "/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/cpack",
-			"ctest" : "/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/ctest",
-			"root" : "/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/share/cmake-3.22"
+			"cmake" : "/Applications/Unity/Hub/Editor/6000.0.59f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/cmake",
+			"cpack" : "/Applications/Unity/Hub/Editor/6000.0.59f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/cpack",
+			"ctest" : "/Applications/Unity/Hub/Editor/6000.0.59f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/ctest",
+			"root" : "/Applications/Unity/Hub/Editor/6000.0.59f2/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/share/cmake-3.22"
 		},
 		"version" : 
 		{
@@ -26,7 +26,7 @@
 	"objects" : 
 	[
 		{
-			"jsonFile" : "codemodel-v2-d2b3cee51ee900e75106.json",
+			"jsonFile" : "codemodel-v2-c0e8b936fdc49376b352.json",
 			"kind" : "codemodel",
 			"version" : 
 			{
@@ -35,7 +35,7 @@
 			}
 		},
 		{
-			"jsonFile" : "cache-v2-019db478d34c2dd1a269.json",
+			"jsonFile" : "cache-v2-9ad4c37d340a935b1625.json",
 			"kind" : "cache",
 			"version" : 
 			{
@@ -44,7 +44,7 @@
 			}
 		},
 		{
-			"jsonFile" : "cmakeFiles-v1-900cfa80e62d46be12cc.json",
+			"jsonFile" : "cmakeFiles-v1-7c04fc00fcab8b18997c.json",
 			"kind" : "cmakeFiles",
 			"version" : 
 			{
@@ -59,7 +59,7 @@
 		{
 			"cache-v2" : 
 			{
-				"jsonFile" : "cache-v2-019db478d34c2dd1a269.json",
+				"jsonFile" : "cache-v2-9ad4c37d340a935b1625.json",
 				"kind" : "cache",
 				"version" : 
 				{
@@ -69,7 +69,7 @@
 			},
 			"cmakeFiles-v1" : 
 			{
-				"jsonFile" : "cmakeFiles-v1-900cfa80e62d46be12cc.json",
+				"jsonFile" : "cmakeFiles-v1-7c04fc00fcab8b18997c.json",
 				"kind" : "cmakeFiles",
 				"version" : 
 				{
@@ -79,7 +79,7 @@
 			},
 			"codemodel-v2" : 
 			{
-				"jsonFile" : "codemodel-v2-d2b3cee51ee900e75106.json",
+				"jsonFile" : "codemodel-v2-c0e8b936fdc49376b352.json",
 				"kind" : "codemodel",
 				"version" : 
 				{

@@ -3,6 +3,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 
 public class SleekLevelsPanel : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class SleekLevelsPanel : MonoBehaviour
                 if (_sleekTiles.Count <= i)
                 {
                     var sleekLevelTileUI = Instantiate(_sleekLevelTileUIPrefab, _sleekContent);
+                    // sleekLevelTileUI.transform.DOScale(Vector2.one, .5f).SetEase(Ease.OutFlash).SetDelay(i/10);
                     sleekLevelTileUI.SleekClicked += LevelTileUIOnClicked;
                     _sleekTiles.Add(sleekLevelTileUI);
                 }
