@@ -15,6 +15,8 @@ public class StaticData
 
     private const string GameCoinKey = "GameCoin";
 
+    public static int CurrantGameMode;
+
     public static int GameCoin
     {
         set => PlayerPrefs.SetInt(GameCoinKey, value);

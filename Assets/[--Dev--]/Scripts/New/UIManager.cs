@@ -58,7 +58,7 @@ namespace MainMenu
         {
 
             var levelsPanel = _LevelPanel;
-            levelsPanel.GameMode = (GameMode)i;
+          StaticData.CurrantGameMode= i;
             EnableSinglePanel(PanelStat.LevelPanel);
         }
 
