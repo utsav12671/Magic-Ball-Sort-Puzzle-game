@@ -28,7 +28,8 @@ public class SleekLevelManager : MonoBehaviour
 
     public bool HaveUndo => Sleek_undoStack.Count > 0;
 
-
+ public float minSizeMultiplier = 7f;  // how much you allow it to zoom in
+    public float maxSizeMultiplier = 9f; 
     private void Awake()
     {
         Instance = this;
@@ -42,7 +43,13 @@ public class SleekLevelManager : MonoBehaviour
     private void SleekLoadLevel()
     {
         var list = SleekPositionsForHolders(Level.Level.Count, out var width).ToList();
-        _camera.orthographicSize = 0.5f * width * Screen.height / Screen.width;
+        // _camera.orthographicSize = .6f * width * Screen.height / Screen.width;
+
+         float screenRatio = (float)Screen.width / (float)Screen.height;
+        float size = width / (2f * screenRatio);
+
+        size = Mathf.Clamp(size, minSizeMultiplier, maxSizeMultiplier);
+        _camera.orthographicSize = size;
 
         for (var i = 0; i < Level.Level.Count; i++)
         {
